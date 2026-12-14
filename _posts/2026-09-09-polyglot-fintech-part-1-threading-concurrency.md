@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Polyglot Fintech Part 1: Threading, Thread Safety & Structured Concurrency"
-description: "Cross-comparing multithreading, race conditions, memory models, and modern structured concurrency across Python 3.14+, Ruby 3.4+, Java 26+, and Rust 1.85+ in mission-critical financial systems."
+title: "Polyglot Fintech Part 1: Threading & Thread Safety"
+description: "Cross-comparing multithreading, race conditions, locks, and memory models across Python 3.14+, Ruby 3.4+, Java 26+, and Rust 1.85+ in mission-critical financial systems."
 date: 2026-09-09 08:00:00 -0500
 image: '/images/concurrency-vs-parallelism.png'
 image_caption: 'Concurrency vs Parallelism across modern VM and systems memory models'
@@ -10,7 +10,7 @@ tags: [Technologies, Fintech, Concurrency, Architecture, Rust]
 
 In financial technology, software errors are not minor cosmetic bugs—they represent actual monetary loss, balance discrepancies, regulatory violations, and audit failures. When two payment gateways simultaneously hit a ledger service to debit the same checking account, your concurrency model determines whether your system maintains mathematical integrity or permits an illegal double-spend.
 
-In this first installment of our **Polyglot Fintech Architecture Series**, we compare how **Python 3.14+**, **Ruby 3.4+**, **Java 26+**, and **Rust 1.85+** handle multithreading, shared memory, thread safety, and modern **Structured Concurrency**.
+In this first installment of our **Polyglot Fintech Architecture Series**, we compare how **Python 3.14+**, **Ruby 3.4+**, **Java 26+**, and **Rust 1.85+** handle multithreading, shared memory, and thread safety. Structured concurrency continues in [Part 1b](/blog/polyglot-fintech-part-1b-structured-concurrency/).
 
 ---
 
@@ -37,7 +37,7 @@ To understand thread safety, we must inspect how each runtime interfaces with th
 | Runtime & Language | Concurrency Architecture | Execution Model | Memory Model & Heap | Synchronization & Scoping |
 |---|---|---|---|---|
 | **Python 3.14+** | Free-threaded CPython (PEP 703) | True multi-core bytecode parallelism | `mimalloc` concurrent heap allocator | Explicit `threading.Lock`, `asyncio.TaskGroup` |
-| **Ruby 3.4+** | CRuby / MRI (YJIT enabled) | GVL serialized bytecode (1 thread on CPU) | Thread-shared heap; GVL released on I/O | Explicit `Mutex#synchronize`, `Async::Barrier` |
+| **Ruby 3.4+** | CRuby / MRI (YJIT enabled) | GVL serialized threads (1 thread on CPU); Ractors get one GVL each for multi-core parallelism | Thread-shared heap, GVL released on I/O; Ractors isolate heaps | Explicit `Mutex#synchronize`, `Async::Barrier`, Ractor message passing |
 | **Java 26+** | HotSpot JVM (Project Loom) | OS Threads + 1M+ Virtual Threads | Java Memory Model (JMM), volatile fences | Hardware CAS (`CMPXCHG`), `StructuredTaskScope` |
 | **Rust 1.85+** | Bare-metal LLVM Native | Direct native OS threads & Rayon/Tokio | Zero-cost abstractions, zero GC runtime | Compile-time `Send`/`Sync`, `crossbeam::scope` |
 
@@ -45,6 +45,8 @@ To understand thread safety, we must inspect how each runtime interfaces with th
    Historically, CPython's Global Interpreter Lock (GIL) serialized bytecode execution. In Python 3.14+, free-threaded builds allow multiple OS threads to execute pure Python bytecode across multiple physical cores simultaneously. To eliminate allocator lock contention across cores without the GIL, Python 3.14 replaces the legacy `pymalloc` allocator with Microsoft's `mimalloc` (a high-performance concurrent memory allocator designed by Microsoft Research—not to be confused with standard `malloc`). While this enables true parallel execution, it also exposes Python applications to the raw multi-threaded race conditions Java developers have managed for three decades.
 2. **Ruby 3.4+ (CRuby / MRI)**:
    CRuby maintains its Global VM Lock (GVL) for thread coordination. Even though multiple Ruby `Thread.new` instances map to native OS threads, only one thread executes Ruby bytecode at any single instant. However, **the GVL does not guarantee application-level thread safety**. An I/O call (such as a database query or network check) releases the GVL, allowing a context switch right in the middle of a multi-step balance validation!
+
+   Ruby's answer to true multi-core parallelism is **Ractors** (introduced in Ruby 3.0). Each Ractor gets its **own GVL**, so Ractors run Ruby bytecode on separate cores at the same time, and one busy Ractor never blocks another. The price is strict isolation: Ractors share no mutable objects, and they communicate only by passing messages. Ractors are still flagged experimental (Ruby prints a warning on first use), and many C extensions and gems are not Ractor-safe. See the Ractor section below.
 3. **Java 26+ (HotSpot JVM & Project Loom)**:
    Java provides a formally specified memory model (JMM) with direct hardware access (`volatile`, CPU memory fences, and Compare-And-Swap instructions). In Java 26, Virtual Threads (`Thread.ofVirtual()`) allow millions of concurrent tasks to execute on a small pool of carrier OS threads, while `StructuredTaskScope` coordinates concurrent subtasks with strict lifetime guarantees.
 4. **Rust 1.85+ (Fearless Concurrency & Zero-Cost Abstractions)**:
@@ -183,11 +185,95 @@ class BankAccount
 end
 ```
 
+#### Escaping the GVL with Ractors
+
+Threads in CRuby share one heap under one GVL, so the `Mutex` above protects correctness but not CPU parallelism. **Ractors** (Ruby 3.0+, still experimental in 3.4) take the opposite approach, which is the **actor model**:
+
+* **One GVL per Ractor**: each Ractor has its own lock, so CPU-bound work in different Ractors runs on multiple cores in parallel.
+* **No shared mutable state**: a Ractor cannot read or write another Ractor's objects, and it cannot touch global variables or non-shareable constants. Data races on ordinary objects are ruled out by construction rather than by locking.
+* **Message passing**: Ractors exchange data with `send` / `Ractor.receive`. By default, messages are **deep-copied**. Pass `move: true` to transfer ownership with no copy (the sender can no longer use the object). Frozen, immutable objects, or ones made so with `Ractor.make_shareable`, can be shared by reference.
+* **Sequential consistency for free**: because a single Ractor owns the account state and processes one message at a time, no `Mutex` is needed for that state.
+
+Here is the same ledger as a single-owner Ractor. All balances live inside one Ractor and every transfer is a message, so there are no locks and no lock ordering to get wrong:
+
+```ruby
+# ruby/ledger_ractor.rb
+require 'bigdecimal'
+require 'bigdecimal/util'
+
+# The ledger Ractor is the sole owner of all balances (the actor)
+ledger = Ractor.new do
+  balances = { "ACC-A" => BigDecimal("1000"), "ACC-B" => BigDecimal("500") }
+
+  loop do
+    cmd = Ractor.receive
+    amount = BigDecimal(cmd[:amount])  # amounts travel as strings (immutable, cheap to copy)
+    from, to, reply = cmd.values_at(:from, :to, :reply)
+
+    if balances.fetch(from) < amount
+      reply.send([:insufficient_funds, from, balances[from].to_s("F")])
+    else
+      balances[from] -= amount
+      balances[to]   += amount
+      reply.send([:ok, balances[from].to_s("F"), balances[to].to_s("F")])
+    end
+  end
+end
+
+# Fan out transfer requests from several worker Ractors, each on its own core
+workers = 4.times.map do |i|
+  Ractor.new(ledger, i) do |ledger_ref, n|
+    ledger_ref.send({ from: "ACC-A", to: "ACC-B", amount: "10.00", reply: Ractor.current })
+    "worker-#{n}: #{Ractor.receive.inspect}"
+  end
+end
+
+workers.each { |w| puts w.take }  # Ractor#take collects each worker's result
+
+# Expected output (the ledger Ractor processes one message at a time, so the
+# four transfers are applied serially and no update is ever lost):
+#
+#   worker-0: [:ok, "990.0", "510.0"]
+#   worker-1: [:ok, "980.0", "520.0"]
+#   worker-2: [:ok, "970.0", "530.0"]
+#   worker-3: [:ok, "960.0", "540.0"]
+#
+# Which worker sees which balance pair depends on message arrival order, so the
+# pairs may be shuffled between workers. The invariants always hold: the four
+# results contain exactly the balance pairs above, A + B always totals 1500.0,
+# and the final state is A = 960.0, B = 540.0.
+# Ruby also prints a one-time warning to stderr: "Ractor is experimental...".
+```
+
+**Is `balances` shared? No.** It is a local variable inside the ledger Ractor's block, and nothing else can reach it:
+
+* **Blocks don't capture outer variables.** A Ractor block is isolated, so referencing an outer local raises an `ArgumentError`. Anything the Ractor needs must be passed in as an argument, as the workers do with `Ractor.new(ledger, i)`.
+* **Messages are copies.** The workers never get a reference to `balances`. Each request hash is deep-copied into the ledger's inbox, and each reply (an array of strings) is copied back. No mutable object crosses the boundary.
+* **Only the Ractor handle is shared.** `ledger` (and `Ractor.current`, used for replies) is a `Ractor` object, which is shareable by design. It is an address to send messages to, not a view into the ledger's state.
+
+This is why the example needs no locks. Workers have no way to touch `balances`, and the ledger handles one message at a time, so updates cannot race. In the threaded version, `@balance` lives on a shared heap that every thread can reach, which is why it needs a `Mutex`.
+
+The map stays unshared only because the ledger never sends it out. Replying with `balances` itself would hand the receiver a deep-copied snapshot, safe but not live. Sending it with `move: true` would make it inaccessible to the ledger. The example avoids both by replying with `.to_s("F")` strings.
+
+**When to use which Ruby model:**
+
+| Workload | Best fit | Why |
+|---|---|---|
+| I/O-bound (DB, HTTP, Kafka) | `Thread` or `Async` fibers | The GVL is released during I/O, so threads scale fine |
+| CPU-bound (risk scoring, PDF/statement generation, crypto) | **Ractors** | True multi-core parallelism without forking the process |
+| Process-level isolation or Rails apps | `fork` (Puma workers, Unicorn) | Mature and battle-tested; Rails and ActiveRecord are not Ractor-compatible |
+
+**Caveats for fintech workloads:**
+
+1. **Experimental status**: the API is still evolving. Ruby 4.0 introduces `Ractor::Port` and reworks `Ractor.yield` / `take`, so pin your Ruby version and check the release notes.
+2. **Gem compatibility**: any gem using global state, class-level mutable variables, or non-Ractor-safe C extensions will raise `Ractor::IsolationError` or not work at all.
+3. **Not a transaction mechanism**: a single-owner Ractor serializes updates safely, but it holds balances in process memory. A durable ledger still needs a database transaction.
+
 ---
 
 ### 3. Java 26+ Implementation
 
-In Java 26, we use `ReentrantLock` with `BigDecimal` and enforce deadlock-free ordering:
+In Java 26, we use `ReentrantLock` with `BigDecimal` and enforce deadlock-free ordering. `ReentrantLock` is not `AutoCloseable`, so it cannot go directly into a try-with-resources. A one-line helper returns an `AutoCloseable` guard that unlocks on close, which gives the same RAII behavior as Rust's `MutexGuard` and Python's `with lock:`:
 
 ```java
 // java/src/main/java/com/fintech/ledger/BankAccount.java
@@ -199,7 +285,18 @@ import java.util.concurrent.locks.ReentrantLock;
 public class BankAccount {
     private final String accountId;
     private BigDecimal balance;
-    final ReentrantLock lock = new ReentrantLock();
+    private final ReentrantLock lock = new ReentrantLock();
+
+    // AutoCloseable whose close() does not throw a checked exception
+    private interface Guard extends AutoCloseable {
+        @Override void close();
+    }
+
+    // Acquires the lock and returns a guard that releases it when the try block exits
+    private Guard acquire() {
+        lock.lock();
+        return lock::unlock;
+    }
 
     public BankAccount(String accountId, BigDecimal initialBalance) {
         this.accountId = accountId;
@@ -207,53 +304,52 @@ public class BankAccount {
     }
 
     public BigDecimal getBalance() {
-        lock.lock();
-        try {
+        try (var _ = acquire()) {
             return balance;
-        } finally {
-            lock.unlock();
         }
     }
 
     public void withdraw(BigDecimal amount) {
-        lock.lock();
-        try {
+        try (var _ = acquire()) {
             if (balance.compareTo(amount) < 0) {
                 throw new IllegalStateException("Insufficient funds in: " + accountId);
             }
             balance = balance.subtract(amount);
-        } finally {
-            lock.unlock();
         }
     }
 
     public void deposit(BigDecimal amount) {
-        lock.lock();
-        try {
+        try (var _ = acquire()) {
             balance = balance.add(amount);
-        } finally {
-            lock.unlock();
         }
     }
 
     public static void transfer(BankAccount source, BankAccount target, BigDecimal amount) {
-        // Enforce global lock hierarchy to prevent cyclic deadlocks using modern Java 'var'
+        // Enforce global lock hierarchy to prevent cyclic deadlocks
         var first = source.accountId.compareTo(target.accountId) < 0 ? source : target;
         var second = first == source ? target : source;
 
-        first.lock.lock();
-        try {
-            second.lock.lock();
-            try {
-                source.withdraw(amount);
-                target.deposit(amount);
-            } finally {
-                second.lock.unlock();
-            }
-        } finally {
-            first.lock.unlock();
+        // Resources close in reverse order: second unlocks, then first
+        try (var _ = first.acquire(); var _ = second.acquire()) {
+            source.withdraw(amount);  // re-entrant: the same thread already holds both locks
+            target.deposit(amount);
         }
     }
+}
+```
+
+The `var _` is an **unnamed variable** (final in Java 22), used because we never reference the guard. If you want an even terser version, a `synchronized` method or block needs no helper at all. Since Java 24 (JEP 491), `synchronized` no longer pins virtual threads, so it is a reasonable default. You only need `ReentrantLock` for `tryLock` with a timeout, interruptible acquisition, or fairness:
+
+```java
+public synchronized void deposit(BigDecimal amount) { balance = balance.add(amount); }
+
+public static void transfer(BankAccount source, BankAccount target, BigDecimal amount) {
+    var first = source.accountId.compareTo(target.accountId) < 0 ? source : target;
+    var second = first == source ? target : source;
+    synchronized (first) { synchronized (second) {
+        source.withdraw(amount);
+        target.deposit(amount);
+    } }
 }
 ```
 
@@ -390,183 +486,20 @@ pub fn transfer(
 
 ---
 
-## Structured Concurrency: Eliminating Rogue Financial Threads
-
-In banking systems, when an orchestrator fires off 3 parallel verification tasks (OFAC Sanctions Check, Account Velocity Limit Check, AI Fraud Scoring), **it must guarantee that child threads never outlive the transaction request**.
-
-```
-┌────────────────────────────────────────────────────────┐
-│             STRUCTURED CONCURRENCY HIERARCHY           │
-├────────────────────────────────────────────────────────┤
-│ Parent Transaction (Thread Scope)                      │
-│   ├── Subtask 1: OFAC Sanctions Check                  │
-│   ├── Subtask 2: Velocity Limit Check                  │
-│   └── Subtask 3: AI Fraud Score                        │
-├────────────────────────────────────────────────────────┤
-│ RULE: Parent scope cannot exit until ALL subtasks join │
-│ or cancel. Zero orphaned threads in production!        │
-└────────────────────────────────────────────────────────┘
-```
-
-### 1. Python 3.14+ (`ThreadPoolExecutor` Context Boundaries)
-
-In Python, the `concurrent.futures.ThreadPoolExecutor` context manager provides a structured execution boundary where all child threads are guaranteed to join upon exiting the block:
-
-```python
-# python/structured_verification.py
-from concurrent.futures import ThreadPoolExecutor
-from decimal import Decimal
-
-def verify_transaction(customer_id: str, amount: Decimal) -> dict:
-    # Context manager guarantees all threads join or cancel before exiting
-    with ThreadPoolExecutor(max_workers=3) as executor:
-        f_ofac = executor.submit(check_ofac_sanctions, customer_id)
-        f_velocity = executor.submit(check_velocity_limit, customer_id, amount)
-        f_fraud = executor.submit(calculate_fraud_score, customer_id, amount)
-
-        return {
-            "ofac_cleared": f_ofac.result(timeout=2.0),
-            "velocity_ok": f_velocity.result(timeout=2.0),
-            "fraud_score": f_fraud.result(timeout=2.0),
-        }
-```
-
----
-
-### 2. Ruby 3.4+ (`Async::Barrier` Structured Fibers)
-
-In modern Ruby 3.4+, structured concurrency is achieved through the fiber-based `async` ecosystem. The `Async::Barrier` creates a bounded lifecycle where child fibers cannot leak beyond the parent transaction boundary:
-
-```ruby
-# ruby/structured_verification.rb
-require 'async'
-require 'async/barrier'
-
-class VerificationResult
-  attr_reader :ofac_cleared, :velocity_ok, :fraud_score
-
-  def initialize(ofac, velocity, fraud)
-    @ofac_cleared = ofac
-    @velocity_ok = velocity
-    @fraud_score = fraud
-  end
-end
-
-def verify_transaction(customer_id, amount)
-  # Structured scope via Async::Barrier ensures child fibers never outlive the transaction
-  Async do |task|
-    barrier = Async::Barrier.new
-
-    ofac_task = barrier.async { check_ofac_sanctions(customer_id) }
-    velocity_task = barrier.async { check_velocity_limit(customer_id, amount) }
-    fraud_task = barrier.async { calculate_fraud_score(customer_id, amount) }
-
-    # Strict boundary: wait for all subtasks with a fail-fast timeout
-    task.with_timeout(2.0) do
-      barrier.wait
-    end
-
-    VerificationResult.new(ofac_task.result, velocity_task.result, fraud_task.result)
-  ensure
-    barrier&.stop # Terminate any lagging child tasks immediately on failure
-  end
-end
-```
-
----
-
-### 3. Java 26+ (`StructuredTaskScope` JEP 480)
-
-Java 26 elevates structured concurrency to a core language construct. Combining `StructuredTaskScope` with lightweight Virtual Threads and modern `var` declarations ensures that subtasks are inextricably bound to their parent lexical scope:
-
-```java
-// java/src/main/java/com/fintech/ledger/StructuredVerification.java
-package com.fintech.ledger;
-
-import java.math.BigDecimal;
-import java.util.concurrent.StructuredTaskScope;
-
-public class StructuredVerification {
-    public record VerificationResult(boolean ofacCleared, boolean velocityOk, int fraudScore) {}
-
-    public VerificationResult verifyTransaction(String customerId, BigDecimal amount) throws Exception {
-        // Java 26: Structured concurrency with Virtual Threads and modern 'var'
-        try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {
-            var ofacCheck = scope.fork(() -> checkOfacSanctions(customerId));
-            var velocityCheck = scope.fork(() -> checkVelocityLimit(customerId, amount));
-            var fraudScore = scope.fork(() -> calculateAiFraudScore(customerId, amount));
-
-            scope.join();            // Block until all virtual subtasks complete
-            scope.throwIfFailed();   // Short-circuit & cancel remaining tasks if any check fails!
-
-            return new VerificationResult(ofacCheck.get(), velocityCheck.get(), fraudScore.get());
-        } // Guaranteed by try-with-resources: zero orphaned virtual threads escape this scope
-    }
-}
-```
-
----
-
-### 4. Rust 1.85+ (`crossbeam::scope`)
-
-In Rust, scoped threads guarantee that child threads join before the scope terminates, allowing child threads to borrow stack references without heap-allocated `Arc` wrappers:
-
-```rust
-// rust/src/structured_verification.rs
-use crossbeam::scope;
-use rust_decimal::Decimal;
-
-pub struct VerificationResult {
-    pub ofac_cleared: bool,
-    pub velocity_ok: bool,
-    pub fraud_score: u32,
-}
-
-pub fn verify_transaction(customer_id: &str, amount: Decimal) -> Result<VerificationResult, &'static str> {
-    // Scoped threads guarantee zero leaks: all threads join before scope exits
-    scope(|s| {
-        let ofac_handle = s.spawn(|_| check_ofac_sanctions(customer_id));
-        let velocity_handle = s.spawn(|_| check_velocity_limit(customer_id, amount));
-        let fraud_handle = s.spawn(|_| calculate_fraud_score(customer_id, amount));
-
-        let ofac_cleared = ofac_handle.join().map_err(|_| "OFAC thread panicked")?;
-        let velocity_ok = velocity_handle.join().map_err(|_| "Velocity thread panicked")?;
-        let fraud_score = fraud_handle.join().map_err(|_| "Fraud thread panicked")?;
-
-        Ok(VerificationResult { ofac_cleared, velocity_ok, fraud_score })
-    }).unwrap()
-}
-```
-
----
-
-## Readability, Performance & Safety Trade-Offs
-
-| Metric | Python 3.14+ (Free-Threaded) | Ruby 3.4+ (MRI + YJIT) | Java 26+ (Loom + Virtual Threads) | Rust 1.85+ (Native + Rayon/Tokio) |
-|---|---|---|---|---|
-| **CPU Parallelism** | **High** (multi-core bytecode) | **Low** (serialized by GVL) | **Maximum** (native multi-core) | **Maximum** (pure machine code, zero runtime) |
-| **I/O Concurrency** | **Moderate** (OS threads) | **Moderate** (OS threads) | **Unmatched** (1M+ Virtual Threads) | **Exceptional** (Tokio async tasks) |
-| **Data Race Freedom** | Manual locks required | Manual locks required | Manual locks / Atomics | **Compile-Time Guaranteed (`Send`/`Sync`)** |
-| **Syntax Readability** | ⭐⭐⭐⭐⭐ (`with lock:`) | ⭐⭐⭐⭐⭐ (`mutex.synchronize`) | ⭐⭐⭐⭐ (`try/finally` unlock) | ⭐⭐⭐⭐⭐ (RAII auto-unlocking `MutexGuard`) |
-| **Deadlock Prevention** | Manual ordering | Manual ordering | `tryLock(timeout)` built-in | Lock hierarchy / RAII scopes |
-| **Structured Concurrency** | `TaskGroup` (async) | Gem ecosystem | **Native 1st Class** (`StructuredTaskScope`) | **Native Borrow Checker (`crossbeam::scope`)** |
-
----
-
-## Presentation Slide Summary & Video Outro
+## Part 1 Takeaways
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│                   KEY TAKEAWAYS FOR THE VIDEO RECORDING                │
+│                          KEY TAKEAWAYS                                 │
 ├────────────────────────────────────────────────────────────────────────┤
 │ 1. Free-Threaded Python 3.14 unlocks multi-core CPU speed, but makes   │
 │    explicit locking mandatory—just like in Java and Rust.              │
 │ 2. Ruby's GVL does NOT make your Rails controllers thread-safe; any    │
-│    I/O yields execution to other threads.                              │
-│ 3. Java 26's StructuredTaskScope eliminates orphaned worker threads.   │
-│ 4. Rust is the only language in this benchmark that guarantees data    │
+│    I/O yields execution to other threads. Ractors give true            │
+│    parallelism, but only through isolation and message passing.        │
+│ 3. Rust is the only language in this benchmark that guarantees data    │
 │    race freedom at compile time, eliminating an entire class of bugs.  │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-In **Part 2**, we explore **Coroutines, Asynchronous I/O, Fibers, and the Actor Model**: How to aggregate 50 banking APIs concurrently without blocking thread pools.
+In **Part 1b**, we cover **Structured Concurrency**: how Python's `ThreadPoolExecutor`, Ruby's `Async::Barrier`, Java 26's `StructuredTaskScope`, and Rust's `crossbeam::scope` guarantee that child threads never outlive their parent financial transaction.
