@@ -16,6 +16,26 @@ image: '/images/01.jpg'
   </div>
 </div>
 
+{% if site.tags.size > 0 %}
+<div class="container">
+  <div class="tag-filter" role="group" aria-label="Filter posts by topic">
+    <button type="button" class="tag-filter__chip is-active" data-tag="" aria-pressed="true">All <span class="tag-filter__count">{{ site.posts.size }}</span></button>
+    {% capture ranked %}{% for tag in site.tags %}{{ tag[1].size | plus: 1000 }}|{{ tag[0] }}{% unless forloop.last %}~{% endunless %}{% endfor %}{% endcapture %}
+    {% assign ranked_tags = ranked | split: '~' | sort | reverse %}
+    {% for entry in ranked_tags %}
+    {% assign parts = entry | split: '|' %}
+    {% assign tag_name = parts[1] %}
+    {% assign tag_count = parts[0] | minus: 1000 %}
+    <button type="button" class="tag-filter__chip{% if forloop.index > 12 %} is-extra{% endif %}" data-tag="{{ tag_name | downcase | escape }}" aria-pressed="false"{% if forloop.index > 12 %} hidden{% endif %}>{{ tag_name }} <span class="tag-filter__count">{{ tag_count }}</span></button>
+    {% endfor %}
+    {% if ranked_tags.size > 12 %}
+    <button type="button" class="tag-filter__more" aria-expanded="false">Show all topics</button>
+    {% endif %}
+  </div>
+  <p class="tag-filter__status" aria-live="polite"></p>
+</div>
+{% endif %}
+
 <div class="container blog-page">
   <div class="row grid">
     {% if site.posts.size > 0 %}
@@ -27,3 +47,110 @@ image: '/images/01.jpg'
 </div>
 
 {% include pagination.html %}
+
+<script>
+(function () {
+  var bar = document.querySelector('.tag-filter');
+  var grid = document.querySelector('.blog-page .grid');
+  if (!bar || !grid) return;
+
+  var chips = bar.querySelectorAll('.tag-filter__chip');
+  var status = document.querySelector('.tag-filter__status');
+  var loadingAll = null;
+  var token = 0;
+
+  function articles() { return grid.querySelectorAll('.article--grid'); }
+
+  // The blog is paginated ("Load more"), so filtering needs every page in the DOM first.
+  function loadAllPosts() {
+    if (loadingAll) return loadingAll;
+    loadingAll = (async function () {
+      if (typeof pagination_next_page_number === 'undefined') return;
+      var next = parseInt(pagination_next_page_number, 10);
+      var total = parseInt(pagination_available_pages_number, 10);
+      var base = pagination_next_url.split('/page')[0];
+      while (next && next <= total) {
+        var res = await fetch(base + '/page/' + next + '/');
+        if (!res.ok) break;
+        var doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        doc.querySelectorAll('.article--grid').forEach(function (a) {
+          grid.appendChild(document.importNode(a, true));
+        });
+        next++;
+        pagination_next_page_number = next;
+      }
+      if (window.LazyLoad) new LazyLoad({ elements_selector: '.lazy' });
+      var pager = document.querySelector('.pagination');
+      if (pager) pager.style.display = 'none';
+    })();
+    return loadingAll;
+  }
+
+  function render(tag, label) {
+    var shown = 0;
+    articles().forEach(function (a) {
+      var tags = (a.dataset.tags || '').split(',');
+      var match = !tag || tags.indexOf(tag) > -1;
+      a.classList.toggle('is-filtered-out', !match);
+      if (match) shown++;
+    });
+    status.textContent = tag ? shown + (shown === 1 ? ' post' : ' posts') + ' tagged "' + label + '"' : '';
+  }
+
+  function apply(tag) {
+    var current = ++token;
+    var target = bar.querySelector('.tag-filter__chip[data-tag="' + tag + '"]');
+    if (target && target.hidden) setExpanded(true);
+    var label = tag;
+    chips.forEach(function (c) {
+      var on = c.dataset.tag === tag;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) label = c.firstChild.textContent.trim();
+    });
+
+    var url = new URL(window.location.href);
+    if (tag) url.searchParams.set('tag', tag); else url.searchParams.delete('tag');
+    history.replaceState(null, '', url);
+
+    if (!tag) { render('', ''); return; }
+    status.textContent = 'Loading posts...';
+    loadAllPosts().then(function () {
+      if (current === token) render(tag, label);
+    });
+  }
+
+  var more = bar.querySelector('.tag-filter__more');
+  function setExpanded(open) {
+    bar.querySelectorAll('.is-extra').forEach(function (c) { c.hidden = !open; });
+    if (more) {
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      more.textContent = open ? 'Show fewer topics' : 'Show all topics';
+    }
+  }
+
+  bar.addEventListener('click', function (e) {
+    if (e.target.closest('.tag-filter__more')) {
+      setExpanded(more.getAttribute('aria-expanded') !== 'true');
+      return;
+    }
+    var chip = e.target.closest('.tag-filter__chip');
+    if (chip) apply(chip.dataset.tag);
+  });
+
+  // Clicking a tag on a post card filters in place instead of leaving the page
+  grid.addEventListener('click', function (e) {
+    var link = e.target.closest('.article__tag');
+    if (!link) return;
+    var tag = (new URL(link.href, window.location.href).searchParams.get('tag') || '').toLowerCase();
+    var known = Array.prototype.some.call(chips, function (c) { return c.dataset.tag === tag; });
+    if (!known) return;
+    e.preventDefault();
+    apply(tag);
+    bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  var initial = (new URLSearchParams(window.location.search).get('tag') || '').toLowerCase();
+  if (initial && Array.prototype.some.call(chips, function (c) { return c.dataset.tag === initial; })) apply(initial);
+})();
+</script>
