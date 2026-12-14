@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Coroutines, asynchronous I/O and actors across Python, Ruby, Java and Rust</title>
+  <desc>An aggregator fans out to 50 bank APIs through a semaphore that allows 10 requests in flight. Python asyncio, Ruby fibers, Java virtual threads and Rust Tokio tasks each handle the fan-out without a thread per request.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="1200" height="900" rx="24" fill="#0f172a"/>
+  <text x="600" y="78" text-anchor="middle" font-size="42" font-weight="700" fill="#f8fafc">Coroutines, Async I/O &amp; Actors</text>
+  <text x="600" y="116" text-anchor="middle" font-size="21" fill="#94a3b8">Fan out to 50 banks without 50 operating-system threads</text>
+
+  <rect x="40" y="146" width="1120" height="276" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <rect x="72" y="236" width="190" height="96" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-width="3"/>
+  <text x="167" y="278" text-anchor="middle" font-size="22" font-weight="700" fill="#f8fafc">Aggregator</text>
+  <text x="167" y="304" text-anchor="middle" font-size="15" fill="#94a3b8">one request</text>
+  <path d="M262 284 H388" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="396" y="186" width="22" height="196" rx="8" fill="#a78bfa"/>
+  <text x="407" y="410" text-anchor="middle" font-size="15" font-weight="700" fill="#c4b5fd">Semaphore (10)</text>
+  <path d="M418 284 H530" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<circle cx="578" cy="194" r="14" fill="#34d399"/>
+<circle cx="630" cy="194" r="14" fill="#34d399"/>
+<circle cx="682" cy="194" r="14" fill="#34d399"/>
+<circle cx="734" cy="194" r="14" fill="#34d399"/>
+<circle cx="786" cy="194" r="14" fill="#34d399"/>
+<circle cx="838" cy="194" r="14" fill="#34d399"/>
+<circle cx="890" cy="194" r="14" fill="#34d399"/>
+<circle cx="942" cy="194" r="14" fill="#34d399"/>
+<circle cx="994" cy="194" r="14" fill="#34d399"/>
+<circle cx="1046" cy="194" r="14" fill="#34d399"/>
+<circle cx="578" cy="234" r="14" fill="#334155"/>
+<circle cx="630" cy="234" r="14" fill="#334155"/>
+<circle cx="682" cy="234" r="14" fill="#334155"/>
+<circle cx="734" cy="234" r="14" fill="#334155"/>
+<circle cx="786" cy="234" r="14" fill="#334155"/>
+<circle cx="838" cy="234" r="14" fill="#334155"/>
+<circle cx="890" cy="234" r="14" fill="#334155"/>
+<circle cx="942" cy="234" r="14" fill="#334155"/>
+<circle cx="994" cy="234" r="14" fill="#334155"/>
+<circle cx="1046" cy="234" r="14" fill="#334155"/>
+<circle cx="578" cy="274" r="14" fill="#334155"/>
+<circle cx="630" cy="274" r="14" fill="#334155"/>
+<circle cx="682" cy="274" r="14" fill="#334155"/>
+<circle cx="734" cy="274" r="14" fill="#334155"/>
+<circle cx="786" cy="274" r="14" fill="#334155"/>
+<circle cx="838" cy="274" r="14" fill="#334155"/>
+<circle cx="890" cy="274" r="14" fill="#334155"/>
+<circle cx="942" cy="274" r="14" fill="#334155"/>
+<circle cx="994" cy="274" r="14" fill="#334155"/>
+<circle cx="1046" cy="274" r="14" fill="#334155"/>
+<circle cx="578" cy="314" r="14" fill="#334155"/>
+<circle cx="630" cy="314" r="14" fill="#334155"/>
+<circle cx="682" cy="314" r="14" fill="#334155"/>
+<circle cx="734" cy="314" r="14" fill="#334155"/>
+<circle cx="786" cy="314" r="14" fill="#334155"/>
+<circle cx="838" cy="314" r="14" fill="#334155"/>
+<circle cx="890" cy="314" r="14" fill="#334155"/>
+<circle cx="942" cy="314" r="14" fill="#334155"/>
+<circle cx="994" cy="314" r="14" fill="#334155"/>
+<circle cx="1046" cy="314" r="14" fill="#334155"/>
+<circle cx="578" cy="354" r="14" fill="#334155"/>
+<circle cx="630" cy="354" r="14" fill="#334155"/>
+<circle cx="682" cy="354" r="14" fill="#334155"/>
+<circle cx="734" cy="354" r="14" fill="#334155"/>
+<circle cx="786" cy="354" r="14" fill="#334155"/>
+<circle cx="838" cy="354" r="14" fill="#334155"/>
+<circle cx="890" cy="354" r="14" fill="#334155"/>
+<circle cx="942" cy="354" r="14" fill="#334155"/>
+<circle cx="994" cy="354" r="14" fill="#334155"/>
+<circle cx="1046" cy="354" r="14" fill="#334155"/>
+<text x="846" y="386" text-anchor="middle" font-size="16" fill="#cbd5e1">50 bank APIs: <tspan fill="#34d399" font-weight="700">10 in flight</tspan>, 40 waiting cheaply</text>
+<g transform="translate(40,446)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#facc15" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#facc15"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#facc15">Python</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">3.14+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">asyncio + TaskGroup</text>
+<circle cx="38" cy="103" r="4" fill="#facc15"/><text x="52" y="108" font-size="16" fill="#cbd5e1">Event loop with async/await</text>
+<circle cx="38" cy="129" r="4" fill="#facc15"/><text x="52" y="134" font-size="16" fill="#cbd5e1">Explicit "colored" functions</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#facc15" opacity="0.9">~2–4 KB per task</text>
+</g>
+<g transform="translate(615,446)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#f43f5e"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#f43f5e">Ruby</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">3.4+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Fibers + Async gem</text>
+<circle cx="38" cy="103" r="4" fill="#f43f5e"/><text x="52" y="108" font-size="16" fill="#cbd5e1">Fiber scheduler, no new syntax</text>
+<circle cx="38" cy="129" r="4" fill="#f43f5e"/><text x="52" y="134" font-size="16" fill="#cbd5e1">Blocking I/O yields automatically</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#f43f5e" opacity="0.9">~1–2 KB per fiber</text>
+</g>
+<g transform="translate(40,636)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#38bdf8"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#38bdf8">Java</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">26+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Virtual threads (Loom)</text>
+<circle cx="38" cy="103" r="4" fill="#38bdf8"/><text x="52" y="108" font-size="16" fill="#cbd5e1">Plain blocking code, no async</text>
+<circle cx="38" cy="129" r="4" fill="#38bdf8"/><text x="52" y="134" font-size="16" fill="#cbd5e1">Unmounts from the carrier on I/O</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#38bdf8" opacity="0.9">~1 KB per virtual thread</text>
+</g>
+<g transform="translate(615,636)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#fb923c" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#fb923c"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#fb923c">Rust</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">1.85+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Tokio + JoinSet</text>
+<circle cx="38" cy="103" r="4" fill="#fb923c"/><text x="52" y="108" font-size="16" fill="#cbd5e1">Stackless futures, work stealing</text>
+<circle cx="38" cy="129" r="4" fill="#fb923c"/><text x="52" y="134" font-size="16" fill="#cbd5e1">Zero-cost state machines</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#fb923c" opacity="0.9">~300–500 B per task</text>
+</g>
+<rect x="40" y="826" width="1120" height="48" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="600" y="857" text-anchor="middle" font-size="18" fill="#cbd5e1">Actor model: private state + a mailbox = no locks. It is how Erlang and RabbitMQ are built.</text>
+</svg>
