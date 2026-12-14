@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Pointer chasing versus contiguous memory across Python, Ruby, Java and Rust</title>
+  <desc>An array scan reads eight values from one cache line and the hardware prefetches the next line. A linked structure must wait on each hop, which can each be a cache miss. Python, Ruby, Java with Project Valhalla value classes, and Rust each lay out a ledger differently.</desc>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker>
+  </defs>
+  <rect width="1200" height="900" rx="24" fill="#0f172a"/>
+  <text x="600" y="78" text-anchor="middle" font-size="42" font-weight="700" fill="#f8fafc">Pointer Chasing &amp; Memory Layout</text>
+  <text x="600" y="116" text-anchor="middle" font-size="21" fill="#94a3b8">Same Big-O, very different memory traffic</text>
+
+  <rect x="40" y="146" width="1120" height="276" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="70" y="182" font-size="16" font-weight="700" fill="#34d399">Contiguous array</text>
+<rect x="70" y="196" width="56" height="44" rx="8" fill="#34d399"/>
+<text x="98" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">125</text>
+<rect x="130" y="196" width="56" height="44" rx="8" fill="#34d399"/>
+<text x="158" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">99</text>
+<rect x="190" y="196" width="56" height="44" rx="8" fill="#34d399"/>
+<text x="218" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">45</text>
+<rect x="250" y="196" width="56" height="44" rx="8" fill="#34d399"/>
+<text x="278" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">7</text>
+<rect x="310" y="196" width="56" height="44" rx="8" fill="#34d399"/>
+<text x="338" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">800</text>
+<rect x="370" y="196" width="56" height="44" rx="8" fill="#34d399"/>
+<text x="398" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">23</text>
+<rect x="430" y="196" width="56" height="44" rx="8" fill="#34d399"/>
+<text x="458" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">61</text>
+<rect x="490" y="196" width="56" height="44" rx="8" fill="#34d399"/>
+<text x="518" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">5</text>
+<path d="M70 248 V256 H546 V248" fill="none" stroke="#34d399" stroke-width="2"/>
+<text x="308" y="276" text-anchor="middle" font-size="14" fill="#6ee7b7">one 64-byte cache line = 8 values, one fetch</text>
+<rect x="570" y="196" width="56" height="44" rx="8" fill="#334155" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="630" y="196" width="56" height="44" rx="8" fill="#334155" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="690" y="196" width="56" height="44" rx="8" fill="#334155" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="750" y="196" width="56" height="44" rx="8" fill="#334155" stroke="#34d399" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="690" y="276" text-anchor="middle" font-size="14" fill="#94a3b8">next line: prefetched before it is needed</text>
+<line x1="70" y1="300" x2="1130" y2="300" stroke="#334155" stroke-width="2"/>
+<g transform="translate(0,-14)">
+<text x="70" y="328" font-size="16" font-weight="700" fill="#f87171">Linked or boxed data</text>
+<rect x="70" y="346" width="110" height="40" rx="8" fill="#0f172a" stroke="#f87171" stroke-width="3"/>
+<text x="125" y="372" text-anchor="middle" font-size="14" font-weight="600" fill="#f8fafc">node 1</text>
+<path d="M182 366 L246 388" stroke="#f87171" stroke-width="3" marker-end="url(#r)"/>
+<text x="216.0" y="350" text-anchor="middle" font-size="12" font-weight="700" fill="#fca5a5">miss?</text>
+<rect x="250" y="368" width="110" height="40" rx="8" fill="#0f172a" stroke="#f87171" stroke-width="3"/>
+<text x="305" y="394" text-anchor="middle" font-size="14" font-weight="600" fill="#f8fafc">node 2</text>
+<path d="M362 388 L426 362" stroke="#f87171" stroke-width="3" marker-end="url(#r)"/>
+<text x="396.0" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#fca5a5">miss?</text>
+<rect x="430" y="342" width="110" height="40" rx="8" fill="#0f172a" stroke="#f87171" stroke-width="3"/>
+<text x="485" y="368" text-anchor="middle" font-size="14" font-weight="600" fill="#f8fafc">node 3</text>
+<path d="M542 362 L606 390" stroke="#f87171" stroke-width="3" marker-end="url(#r)"/>
+<text x="576.0" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="#fca5a5">miss?</text>
+<rect x="610" y="370" width="110" height="40" rx="8" fill="#0f172a" stroke="#f87171" stroke-width="3"/>
+<text x="665" y="396" text-anchor="middle" font-size="14" font-weight="600" fill="#f8fafc">node 4</text>
+<path d="M722 390 L786 366" stroke="#f87171" stroke-width="3" marker-end="url(#r)"/>
+<text x="756.0" y="350" text-anchor="middle" font-size="12" font-weight="700" fill="#fca5a5">miss?</text>
+<rect x="790" y="346" width="110" height="40" rx="8" fill="#0f172a" stroke="#f87171" stroke-width="3"/>
+<text x="845" y="372" text-anchor="middle" font-size="14" font-weight="600" fill="#f8fafc">node 5</text>
+<path d="M902 366 L966 388" stroke="#f87171" stroke-width="3" marker-end="url(#r)"/>
+<text x="936.0" y="350" text-anchor="middle" font-size="12" font-weight="700" fill="#fca5a5">miss?</text>
+<rect x="970" y="368" width="110" height="40" rx="8" fill="#0f172a" stroke="#f87171" stroke-width="3"/>
+<text x="1025" y="394" text-anchor="middle" font-size="14" font-weight="600" fill="#f8fafc">node 6</text>
+</g>
+<text x="600" y="414" text-anchor="middle" font-size="14" fill="#94a3b8">Each hop waits for the previous load: its address is stored inside the last node</text>
+<g transform="translate(40,446)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#facc15" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#facc15"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#facc15">Python</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">3.14+</text>
+<text x="32" y="86" font-size="19" font-weight="600" fill="#e2e8f0">list = array of pointers</text>
+<circle cx="38" cy="113" r="4" fill="#facc15"/><text x="52" y="118" font-size="16" fill="#cbd5e1">Every int, Decimal and object is its own heap object</text>
+<circle cx="38" cy="143" r="4" fill="#facc15"/><text x="52" y="148" font-size="16" fill="#cbd5e1">Fix: NumPy columns, __slots__</text>
+</g>
+<g transform="translate(615,446)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#f43f5e"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#f43f5e">Ruby</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">3.4+</text>
+<text x="32" y="86" font-size="19" font-weight="600" fill="#e2e8f0">Immediates vs objects</text>
+<circle cx="38" cy="113" r="4" fill="#f43f5e"/><text x="52" y="118" font-size="16" fill="#cbd5e1">Fixnums live in the slot; Structs are pointers</text>
+<circle cx="38" cy="143" r="4" fill="#f43f5e"/><text x="52" y="148" font-size="16" fill="#cbd5e1">Fix: parallel Integer arrays</text>
+</g>
+<g transform="translate(40,636)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#38bdf8"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#38bdf8">Java</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">26+</text>
+<text x="32" y="86" font-size="19" font-weight="600" fill="#e2e8f0">References today, Valhalla next</text>
+<circle cx="38" cy="113" r="4" fill="#38bdf8"/><text x="52" y="118" font-size="16" fill="#cbd5e1">List&lt;T&gt; is references; long[] is packed</text>
+<circle cx="38" cy="143" r="4" fill="#38bdf8"/><text x="52" y="148" font-size="16" fill="#cbd5e1">JEP 401 value classes: JVM may flatten</text>
+</g>
+<g transform="translate(615,636)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#fb923c" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#fb923c"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#fb923c">Rust</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">1.85+</text>
+<text x="32" y="86" font-size="19" font-weight="600" fill="#e2e8f0">Layout is in the type</text>
+<circle cx="38" cy="113" r="4" fill="#fb923c"/><text x="52" y="118" font-size="16" fill="#cbd5e1">Vec&lt;T&gt; is inline; Box&lt;T&gt;, LinkedList chase</text>
+<circle cx="38" cy="143" r="4" fill="#fb923c"/><text x="52" y="148" font-size="16" fill="#cbd5e1">Struct of arrays for hot scans</text>
+</g>
+<rect x="40" y="826" width="1120" height="48" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="600" y="857" text-anchor="middle" font-size="18" fill="#cbd5e1">Measure it:  perf stat  ·  JMH  ·  criterion  ·  pyperf</text>
+</svg>
