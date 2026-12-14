@@ -5,7 +5,7 @@ description: "Transforming financial ledgers with functional pipelines: Comparin
 date: 2026-09-13 10:00:00 -0500
 image: '/images/functional-pipelines.svg'
 image_caption: 'A ledger pipeline filtered, converted, grouped and summed, then split across cores and merged'
-tags: [Technologies, Fintech, Polyglot, FunctionalProgramming, Performance, Architecture]
+tags: [Tradeoffs]
 ---
 
 In banking and quantitative finance, procedural `for` loops filled with mutable accumulators, temporary variables, and nested `if` statements are notorious sources of bugs. A single off-by-one indexing error or unexpected mutation can miscalculate daily interest, misstate risk exposure, or drop transactions during portfolio rebalancing.

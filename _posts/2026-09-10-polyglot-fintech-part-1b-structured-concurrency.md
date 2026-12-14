@@ -5,7 +5,7 @@ description: "How Python 3.14+, Ruby 3.4+, Java 26+, and Rust 1.85+ guarantee th
 date: 2026-09-10 08:00:00 -0500
 image: '/images/structured-concurrency.svg'
 image_caption: 'Unstructured threads outlive their transaction; structured scopes join every child before exiting'
-tags: [Technologies, Fintech, Polyglot, Concurrency, StructuredConcurrency, Architecture]
+tags: [Tradeoffs]
 ---
 
 This is the second half of our look at threading in the **Polyglot Fintech Architecture Series**. In [Part 1](/blog/polyglot-fintech-part-1-threading-concurrency/) we compared how **Python 3.14+**, **Ruby 3.4+**, **Java 26+**, and **Rust 1.85+** protect shared state with locks, Ractors, atomics, and the borrow checker. Here we turn to the next question: once you have many concurrent tasks, how do you guarantee none of them outlive the request that started them?
