@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Functional pipelines and parallel aggregation across Python, Ruby, Java and Rust</title>
+  <desc>A ledger is filtered, converted to USD, grouped by category and summed. The same work is then split into chunks across CPU cores and merged. Python comprehensions, Ruby Enumerable, Java Streams and Rust iterators with Rayon each express the pipeline.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+  </defs>
+  <rect width="1200" height="900" rx="24" fill="#0f172a"/>
+  <text x="600" y="78" text-anchor="middle" font-size="42" font-weight="700" fill="#f8fafc">Functional Pipelines</text>
+  <text x="600" y="116" text-anchor="middle" font-size="21" fill="#94a3b8">Filter, convert, group, sum: then split the work across cores</text>
+
+  <rect x="40" y="146" width="1120" height="276" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+<rect x="70" y="172" width="232" height="64" rx="12" fill="#0f172a" stroke="#60a5fa" stroke-width="3"/>
+<text x="186.0" y="211" text-anchor="middle" font-size="19" font-weight="600" fill="#f8fafc">Filter SETTLED</text>
+<path d="M304 204.0 H336" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<rect x="338" y="172" width="232" height="64" rx="12" fill="#0f172a" stroke="#60a5fa" stroke-width="3"/>
+<text x="454.0" y="211" text-anchor="middle" font-size="19" font-weight="600" fill="#f8fafc">Convert to USD</text>
+<path d="M572 204.0 H604" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<rect x="606" y="172" width="232" height="64" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="3"/>
+<text x="722.0" y="211" text-anchor="middle" font-size="19" font-weight="600" fill="#f8fafc">Group by category</text>
+<path d="M840 204.0 H872" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<rect x="874" y="172" width="232" height="64" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="3"/>
+<text x="990.0" y="211" text-anchor="middle" font-size="19" font-weight="600" fill="#f8fafc">Sum (decimal)</text>
+<text x="70" y="282" font-size="16" font-weight="700" fill="#34d399">Parallel version</text>
+<rect x="70" y="300" width="150" height="86" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="3"/>
+<text x="145" y="338" text-anchor="middle" font-size="18" font-weight="700" fill="#f8fafc">Ledger</text>
+<text x="145" y="362" text-anchor="middle" font-size="14" fill="#94a3b8">split in chunks</text>
+<path d="M222 343 H290" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<rect x="300" y="298" width="420" height="18" rx="9" fill="#a78bfa"/>
+<text x="316" y="311" font-size="12" font-weight="700" fill="#0f172a">core 1: filter, convert, group, sum</text>
+<rect x="300" y="322" width="420" height="18" rx="9" fill="#a78bfa"/>
+<text x="316" y="335" font-size="12" font-weight="700" fill="#0f172a">core 2: filter, convert, group, sum</text>
+<rect x="300" y="346" width="420" height="18" rx="9" fill="#a78bfa"/>
+<text x="316" y="359" font-size="12" font-weight="700" fill="#0f172a">core 3: filter, convert, group, sum</text>
+<rect x="300" y="370" width="420" height="18" rx="9" fill="#a78bfa"/>
+<text x="316" y="383" font-size="12" font-weight="700" fill="#0f172a">core 4: filter, convert, group, sum</text>
+<path d="M724 343 H790" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<rect x="800" y="300" width="150" height="86" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="3"/>
+<text x="875" y="338" text-anchor="middle" font-size="18" font-weight="700" fill="#f8fafc">Merge</text>
+<text x="875" y="362" text-anchor="middle" font-size="14" fill="#94a3b8">add per category</text>
+<path d="M952 343 H1000" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1010" y="300" width="120" height="86" rx="12" fill="#34d399"/>
+<text x="1070" y="338" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Totals</text>
+<text x="1070" y="362" text-anchor="middle" font-size="14" fill="#0f172a">per category</text>
+<text x="600" y="408" text-anchor="middle" font-size="14" fill="#94a3b8">Each core runs the same pipeline on its own chunk; only the small partial totals are merged</text>
+<g transform="translate(40,446)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#facc15" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#facc15"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#facc15">Python</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">3.14+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Comprehensions &amp; generators</text>
+<circle cx="38" cy="103" r="4" fill="#facc15"/><text x="52" y="108" font-size="16" fill="#cbd5e1">Lazy generator expressions</text>
+<circle cx="38" cy="129" r="4" fill="#facc15"/><text x="52" y="134" font-size="16" fill="#cbd5e1">ProcessPool, or threads when free-threaded</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#facc15" opacity="0.9">Parallel: chunk, map, merge</text>
+</g>
+<g transform="translate(615,446)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#f43f5e"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#f43f5e">Ruby</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">3.4+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Enumerable chains</text>
+<circle cx="38" cy="103" r="4" fill="#f43f5e"/><text x="52" y="108" font-size="16" fill="#cbd5e1">group_by + transform_values</text>
+<circle cx="38" cy="129" r="4" fill="#f43f5e"/><text x="52" y="134" font-size="16" fill="#cbd5e1">Ractors or the parallel gem</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#f43f5e" opacity="0.9">Parallel: one slice per Ractor</text>
+</g>
+<g transform="translate(40,636)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#38bdf8"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#38bdf8">Java</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">26+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Streams &amp; Collectors</text>
+<circle cx="38" cy="103" r="4" fill="#38bdf8"/><text x="52" y="108" font-size="16" fill="#cbd5e1">groupingBy + reducing</text>
+<circle cx="38" cy="129" r="4" fill="#38bdf8"/><text x="52" y="134" font-size="16" fill="#cbd5e1">Same pipeline, parallelStream()</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#38bdf8" opacity="0.9">Parallel: common ForkJoinPool</text>
+</g>
+<g transform="translate(615,636)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#fb923c" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#fb923c"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#fb923c">Rust</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">1.85+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Iterator trait + Rayon</text>
+<circle cx="38" cy="103" r="4" fill="#fb923c"/><text x="52" y="108" font-size="16" fill="#cbd5e1">Zero-cost, fused into one loop</text>
+<circle cx="38" cy="129" r="4" fill="#fb923c"/><text x="52" y="134" font-size="16" fill="#cbd5e1">par_iter() with Send + Sync checks</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#fb923c" opacity="0.9">Parallel: data races fail to compile</text>
+</g>
+<rect x="40" y="826" width="1120" height="48" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="600" y="857" text-anchor="middle" font-size="18" fill="#cbd5e1">Exact decimal math and an associative merge keep parallel totals identical to sequential ones.</text>
+</svg>
