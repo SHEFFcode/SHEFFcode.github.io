@@ -3,8 +3,8 @@ layout: post
 title: "Polyglot Fintech Part 2: Coroutines, Asynchronous I/O & Actor Models"
 description: "High-throughput asynchronous I/O across Python 3.14+, Ruby 3.4+, Java 26+, and Rust 1.85+: Comparing asyncio TaskGroups, Ruby Fibers, Java Loom, and Tokio Actors in banking aggregators."
 date: 2026-09-11 10:00:00 -0500
-image: '/images/concurrency-vs-parallelism.png'
-image_caption: 'Asynchronous event loops, fibers, virtual thread schedulers, and Tokio task pools'
+image: '/images/coroutines-async-actors.svg'
+image_caption: 'One aggregator, 50 bank APIs, 10 in flight: asyncio, fibers, virtual threads and Tokio tasks'
 tags: [Technologies, Fintech, Concurrency, Architecture, Rust]
 ---
 
