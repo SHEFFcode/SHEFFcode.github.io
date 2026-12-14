@@ -3,8 +3,8 @@ layout: post
 title: "Polyglot Fintech Part 1: Threading & Thread Safety"
 description: "Cross-comparing multithreading, race conditions, locks, and memory models across Python 3.14+, Ruby 3.4+, Java 26+, and Rust 1.85+ in mission-critical financial systems."
 date: 2026-09-09 08:00:00 -0500
-image: '/images/concurrency-vs-parallelism.png'
-image_caption: 'Concurrency vs Parallelism across modern VM and systems memory models'
+image: '/images/threading-thread-safety.svg'
+image_caption: 'Two debits, one balance: runtime locks in Python, Ruby and Java versus compile-time safety in Rust'
 tags: [Technologies, Fintech, Concurrency, Architecture, Rust]
 ---
 
