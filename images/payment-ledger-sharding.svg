@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="One payment split across two database shards, with balanced debit and credit entries">
+  <rect width="1200" height="630" fill="#0f172a"/>
+  <g font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="78" font-size="42" font-weight="700" fill="#f8fafc">One payment, two shards</text>
+    <rect x="450" y="130" width="300" height="96" rx="16" fill="#f59e0b"/>
+    <text x="600" y="190" font-size="32" font-weight="700" fill="#0f172a">Pay $25</text>
+    <path d="M520 226 L290 340" stroke="#94a3b8" stroke-width="6" fill="none"/>
+    <path d="M680 226 L910 340" stroke="#94a3b8" stroke-width="6" fill="none"/>
+    <rect x="110" y="340" width="360" height="200" rx="20" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+    <text x="290" y="395" font-size="28" font-weight="700" fill="#38bdf8">Shard A</text>
+    <text x="290" y="450" font-size="26" fill="#e2e8f0">sender account</text>
+    <text x="290" y="500" font-size="34" font-weight="700" fill="#f87171">debit −25</text>
+    <rect x="730" y="340" width="360" height="200" rx="20" fill="#1e293b" stroke="#34d399" stroke-width="4"/>
+    <text x="910" y="395" font-size="28" font-weight="700" fill="#34d399">Shard B</text>
+    <text x="910" y="450" font-size="26" fill="#e2e8f0">recipient account</text>
+    <text x="910" y="500" font-size="34" font-weight="700" fill="#34d399">credit +25</text>
+    <path d="M482 440 L718 440" stroke="#f59e0b" stroke-width="6" stroke-dasharray="16 14" fill="none"/>
+    <text x="600" y="415" font-size="30" font-weight="700" fill="#f59e0b">atomic?</text>
+    <text x="600" y="595" font-size="22" fill="#94a3b8">Ledger and money movement architectures compared</text>
+  </g>
+</svg>
