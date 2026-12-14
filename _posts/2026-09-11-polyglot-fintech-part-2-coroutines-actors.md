@@ -5,7 +5,7 @@ description: "High-throughput asynchronous I/O across Python 3.14+, Ruby 3.4+, J
 date: 2026-09-11 10:00:00 -0500
 image: '/images/coroutines-async-actors.svg'
 image_caption: 'One aggregator, 50 bank APIs, 10 in flight: asyncio, fibers, virtual threads and Tokio tasks'
-tags: [Technologies, Fintech, Concurrency, Architecture, Rust]
+tags: [Technologies, Fintech, Polyglot, Concurrency, AsyncIO, ActorModel, Architecture]
 ---
 
 In modern financial infrastructure, high I/O throughput is paramount. Consider an Open Banking Aggregator (like Plaid, Yodlee, or MX): when a retail user links their financial profile, your backend must query 50 separate upstream banking institutions concurrently—retrieving checking accounts, credit cards, mortgages, and investment balances over slow, rate-limited HTTP APIs.

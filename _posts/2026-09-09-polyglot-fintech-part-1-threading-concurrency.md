@@ -5,7 +5,7 @@ description: "Cross-comparing multithreading, race conditions, locks, and memory
 date: 2026-09-09 08:00:00 -0500
 image: '/images/threading-thread-safety.svg'
 image_caption: 'Two debits, one balance: runtime locks in Python, Ruby and Java versus compile-time safety in Rust'
-tags: [Technologies, Fintech, Concurrency, Architecture, Rust]
+tags: [Technologies, Fintech, Polyglot, Concurrency, ThreadSafety, Architecture]
 ---
 
 In financial technology, software errors are not minor cosmetic bugs—they represent actual monetary loss, balance discrepancies, regulatory violations, and audit failures. When two payment gateways simultaneously hit a ledger service to debit the same checking account, your concurrency model determines whether your system maintains mathematical integrity or permits an illegal double-spend.
