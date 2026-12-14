@@ -5,7 +5,7 @@ description: Let's look into how payments work and how fintechs make money
 date: 2025-03-13 15:01:35 +0300
 image: '/images/stripe.svg'
 image_caption: 'Lets look at how fintech and payments work [wikimedia.org](https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg)'
-tags: [Fintech]
+tags: [Product]
 ---
 
 Most of the ideas for this post came from an excellent book by Ahmed Siddiqui that I recently read called "Anatomy of a Swipe". 
