@@ -5,7 +5,7 @@ description: "Hardening financial systems: Cross-comparing Django 6 + Django Nin
 date: 2026-09-12 10:00:00 -0500
 image: '/images/auth-mfa-security.svg'
 image_caption: 'A $15,000 wire transfer passes JWT, ownership, threshold and step-up MFA checks in Django, Rails, Spring and Axum'
-tags: [Technologies, Fintech, Polyglot, Security, Authentication, MFA, Architecture]
+tags: [Tradeoffs, Security]
 ---
 
 In consumer web applications, an authentication bug might leak a user profile picture or email preference. In **Fintech**, an authentication or authorization failure leads to unauthorized wire transfers, ledger tampering, and catastrophic regulatory fines under PCI-DSS, SOC-2 Type II, and PSD2.
