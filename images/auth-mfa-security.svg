@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Authentication, authorization and step-up MFA across Django, Rails, Spring and Axum</title>
+  <desc>A $15,000 wire transfer passes four checks in order: JWT verification, account ownership, amount threshold, and fresh MFA. Failing a check returns 401, 403 or 428 before business logic runs. Django Ninja, Rails with Devise-JWT and Pundit, Spring Security and Axum each implement the pipeline.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker>
+  </defs>
+  <rect width="1200" height="900" rx="24" fill="#0f172a"/>
+  <text x="600" y="78" text-anchor="middle" font-size="42" font-weight="700" fill="#f8fafc">Auth, MFA &amp; Security</text>
+  <text x="600" y="116" text-anchor="middle" font-size="21" fill="#94a3b8">Step-up MFA on a $15,000 wire transfer</text>
+
+  <rect x="40" y="146" width="1120" height="276" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="600" y="184" text-anchor="middle" font-size="17" font-weight="600" fill="#cbd5e1">POST /api/transfers/wire</text>
+<rect x="69" y="206" width="190" height="92" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-width="3"/>
+<text x="164.0" y="244" text-anchor="middle" font-size="22" font-weight="700" fill="#60a5fa">1</text>
+<text x="164.0" y="274" text-anchor="middle" font-size="17" font-weight="600" fill="#f8fafc">Verify JWT</text>
+<path d="M261 252.0 H283" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<path d="M164.0 300 V328" stroke="#f87171" stroke-width="3" marker-end="url(#r)"/>
+<text x="164.0" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#f87171">401 Unauthorized</text>
+<rect x="287" y="206" width="190" height="92" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-width="3"/>
+<text x="382.0" y="244" text-anchor="middle" font-size="22" font-weight="700" fill="#60a5fa">2</text>
+<text x="382.0" y="274" text-anchor="middle" font-size="17" font-weight="600" fill="#f8fafc">Own the account?</text>
+<path d="M479 252.0 H501" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<path d="M382.0 300 V328" stroke="#f87171" stroke-width="3" marker-end="url(#r)"/>
+<text x="382.0" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#f87171">403 Forbidden</text>
+<rect x="505" y="206" width="190" height="92" rx="14" fill="#0f172a" stroke="#a78bfa" stroke-width="3"/>
+<text x="600.0" y="244" text-anchor="middle" font-size="22" font-weight="700" fill="#a78bfa">3</text>
+<text x="600.0" y="274" text-anchor="middle" font-size="17" font-weight="600" fill="#f8fafc">Amount ≥ $10,000?</text>
+<path d="M697 252.0 H719" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<text x="600.0" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#94a3b8">Below: skip step 4</text>
+<rect x="723" y="206" width="190" height="92" rx="14" fill="#0f172a" stroke="#a78bfa" stroke-width="3"/>
+<text x="818.0" y="244" text-anchor="middle" font-size="22" font-weight="700" fill="#a78bfa">4</text>
+<text x="818.0" y="274" text-anchor="middle" font-size="17" font-weight="600" fill="#f8fafc">MFA under 5 min old?</text>
+<path d="M915 252.0 H937" stroke="#94a3b8" stroke-width="3" marker-end="url(#a)"/>
+<path d="M818.0 300 V328" stroke="#f87171" stroke-width="3" marker-end="url(#r)"/>
+<text x="818.0" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#f87171">428 Precondition</text>
+<rect x="941" y="206" width="190" height="92" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="3"/>
+<text x="1036.0" y="244" text-anchor="middle" font-size="22" font-weight="700" fill="#34d399">✓</text>
+<text x="1036.0" y="274" text-anchor="middle" font-size="17" font-weight="600" fill="#f8fafc">Execute wire</text>
+<text x="1036.0" y="356" text-anchor="middle" font-size="16" font-weight="700" fill="#34d399">Funds move</text>
+<text x="600" y="400" text-anchor="middle" font-size="16" fill="#94a3b8">Rejected requests never reach the business logic</text>
+<g transform="translate(40,446)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#facc15" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#facc15"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#facc15">Python</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">Django 6.0+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Django Ninja + allauth</text>
+<circle cx="38" cy="103" r="4" fill="#facc15"/><text x="52" y="108" font-size="16" fill="#cbd5e1">AuthBearer decodes the JWT (PyJWT)</text>
+<circle cx="38" cy="129" r="4" fill="#facc15"/><text x="52" y="134" font-size="16" fill="#cbd5e1">MFA time read from a token claim</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#facc15" opacity="0.9">Guard: auth= on the route</text>
+</g>
+<g transform="translate(615,446)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#f43f5e"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#f43f5e">Ruby</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">Rails 8.0+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Devise-JWT + Pundit</text>
+<circle cx="38" cy="103" r="4" fill="#f43f5e"/><text x="52" y="108" font-size="16" fill="#cbd5e1">Warden strategy verifies the token</text>
+<circle cx="38" cy="129" r="4" fill="#f43f5e"/><text x="52" y="134" font-size="16" fill="#cbd5e1">Policy object checks owner + MFA</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#f43f5e" opacity="0.9">MFA time kept server-side</text>
+</g>
+<g transform="translate(40,636)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#38bdf8"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#38bdf8">Java</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">Spring Boot 4.0+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Spring Security 7 + SpEL</text>
+<circle cx="38" cy="103" r="4" fill="#38bdf8"/><text x="52" y="108" font-size="16" fill="#cbd5e1">Resource-server filter checks the JWT</text>
+<circle cx="38" cy="129" r="4" fill="#38bdf8"/><text x="52" y="134" font-size="16" fill="#cbd5e1">@PreAuthorize runs the policy bean</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#38bdf8" opacity="0.9">Risk: a forgotten annotation</text>
+</g>
+<g transform="translate(615,636)">
+<rect width="545" height="170" rx="16" fill="#1e293b" stroke="#fb923c" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="0" y="22" width="8" height="126" rx="4" fill="#fb923c"/>
+<text x="32" y="48" font-size="28" font-weight="700" fill="#fb923c">Rust</text>
+<text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">Axum 0.8+</text>
+<text x="32" y="82" font-size="19" font-weight="600" fill="#e2e8f0">Axum + typed extractors</text>
+<circle cx="38" cy="103" r="4" fill="#fb923c"/><text x="52" y="108" font-size="16" fill="#cbd5e1">Extractor verifies the JWT</text>
+<circle cx="38" cy="129" r="4" fill="#fb923c"/><text x="52" y="134" font-size="16" fill="#cbd5e1">No extractor, no handler</text>
+<text x="32" y="156" font-size="15" font-weight="600" fill="#fb923c" opacity="0.9">Guard enforced by the compiler</text>
+</g>
+<rect x="40" y="826" width="1120" height="48" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="600" y="857" text-anchor="middle" font-size="18" fill="#cbd5e1">Defense in depth: authenticate, authorize, then step up for risky actions.</text>
+</svg>
