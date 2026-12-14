@@ -5,7 +5,7 @@ description: Let's dive into various approaches to concurrency and parallelism a
 date: 2025-08-30 15:01:35 +0300
 image: '/images/concurrency-vs-parallelism.png'
 image_caption: 'Concurrency and Parallelism [howtodoinjava.com](../images/concurrency-vs-parallelism.png)'
-tags: [Technologies]
+tags: [Tradeoffs]
 ---
 
 Concurrency and parallelism as a topic is one of the most crucial to understand concepts in computing. When and where to use 

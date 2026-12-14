@@ -5,7 +5,7 @@ description: "The most common sources of memory leaks on the JVM, how to recogni
 date: 2025-09-25 15:01:35 +0300
 image: '/images/jvm-memory-leaks.svg'
 image_caption: 'A healthy heap returns to the same floor after every GC; a leaking heap climbs until OutOfMemoryError'
-tags: [Technologies, Java, JVM, Performance]
+tags: [JVM]
 ---
 
 A garbage-collected language cannot leak memory the way C does, so why do JVM services still run out of heap at 3 a.m.? Because the collector frees objects that are **unreachable**, not objects that are **no longer needed**. A JVM memory leak is an object that your program will never use again but that is still reachable from a GC root, so the collector is not allowed to reclaim it.
