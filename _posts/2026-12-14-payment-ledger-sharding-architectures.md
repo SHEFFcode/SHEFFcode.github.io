@@ -5,7 +5,7 @@ description: "What Cash App, Stripe, Adyen, Airbnb, Shopify, Uber and PayPal hav
 date: 2026-12-14 10:00:00 -0500
 image: '/images/payment-ledger-sharding.svg'
 image_caption: 'One payment, two accounts, two shards: every architecture here is an answer to that problem'
-tags: [Tradeoffs]
+tags: [Real-World]
 ---
 
 A payment touches at least two accounts. Once your data is too big for one database, those two accounts can live on different shards, and the database can no longer make the whole thing atomic for you. Every payment company eventually has to decide what to do about that.

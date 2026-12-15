@@ -3,9 +3,9 @@ layout: post
 title: "Amazon DynamoDB: History, Strengths, Weaknesses, and Uber's Balance Rows"
 description: "From Amazon's 2004 holiday outages and the Dynamo paper to DynamoDB, with the advantages and disadvantages for payments and why Uber moved its ledger records off it."
 date: 2026-12-14 09:20:00 -0500
-image: '/images/payment-ledger-sharding.svg'
+image: '/images/db-dynamodb.svg'
 image_caption: 'A key-value store born from a shopping cart, later holding account balances'
-tags: [Product, History, Tradeoffs]
+tags: [Fundamentals]
 ---
 
 Uber keeps each entity's balance in a single DynamoDB row. It also moved more than a trillion ledger entries **out** of DynamoDB. Both facts are instructive. This article is part of my comparison of [payment ledger and money movement architectures](/blog/payment-ledger-sharding-architectures/).

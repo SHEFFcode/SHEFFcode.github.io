@@ -3,9 +3,9 @@ layout: post
 title: "PostgreSQL: History, Strengths, Weaknesses, and Life as a Ledger Database"
 description: "Why Michael Stonebraker's team built POSTGRES at Berkeley, how it gained SQL, and the advantages and disadvantages of PostgreSQL for payment systems like Adyen's and Revolut's."
 date: 2026-12-14 09:40:00 -0500
-image: '/images/payment-ledger-sharding.svg'
+image: '/images/db-postgresql.svg'
 image_caption: 'From a Berkeley research project to the accounting database behind global payments'
-tags: [Product, History, Tradeoffs]
+tags: [Fundamentals]
 ---
 
 Adyen runs its accounting on PostgreSQL clusters, Revolut built an event store on it, and PayPal's Hera gateway supports it. This article is part of my comparison of [payment ledger and money movement architectures](/blog/payment-ledger-sharding-architectures/).

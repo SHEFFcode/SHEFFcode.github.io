@@ -3,9 +3,9 @@ layout: post
 title: "Redis in Payment Systems: History, Strengths, and Where It Should Not Be Trusted"
 description: "Why Salvatore Sanfilippo built Redis, how its license has changed, and the advantages and disadvantages of using it alongside a payment ledger."
 date: 2026-12-14 08:50:00 -0500
-image: '/images/payment-ledger-sharding.svg'
+image: '/images/db-redis.svg'
 image_caption: 'Fast locks, checkpoints and caches next to the ledger, not instead of it'
-tags: [Product, History, Tradeoffs]
+tags: [Fundamentals]
 ---
 
 Redis appears in my comparison of [payment ledger and money movement architectures](/blog/payment-ledger-sharding-architectures/) as a helper, never as the ledger. Revolut keeps consumer checkpoints in it, Shopify gives each pod its own, and Uber uses it for speed in processing.

@@ -3,9 +3,9 @@ layout: post
 title: "Google Spanner: History, Strengths, Weaknesses, and Square's Books Ledger"
 description: "Why Google built a globally distributed, strongly consistent database for its advertising business, how TrueTime works, and the trade-offs of using Cloud Spanner for a ledger."
 date: 2026-12-14 09:00:00 -0500
-image: '/images/payment-ledger-sharding.svg'
+image: '/images/db-google-spanner.svg'
 image_caption: 'Sharding handled by the database: the price is paid in commit latency and cloud commitment'
-tags: [Product, History, Tradeoffs]
+tags: [Fundamentals]
 ---
 
 Most companies in my comparison of [payment ledger and money movement architectures](/blog/payment-ledger-sharding-architectures/) built something to get atomicity across shards, or to avoid needing it. Square's **Books** ledger took a third route: use a database that does it for you.

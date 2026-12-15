@@ -3,9 +3,9 @@ layout: post
 title: "MySQL and Vitess: History, Strengths, Weaknesses, and Sharding Payments"
 description: "Who created MySQL and why, how InnoDB made it safe for money, what YouTube built Vitess to solve, what MyRocks changes underneath, and the advantages and disadvantages for a payment ledger."
 date: 2026-12-14 09:50:00 -0500
-image: '/images/payment-ledger-sharding.svg'
+image: '/images/db-mysql-vitess.svg'
 image_caption: 'MySQL underneath, a routing layer on top: the most common shape in this series'
-tags: [Product, History, Tradeoffs]
+tags: [Fundamentals]
 ---
 
 MySQL shows up more than any other engine in my comparison of [payment ledger and money movement architectures](/blog/payment-ledger-sharding-architectures/). Cash App shards it with Vitess, Shopify splits it into pods, third-party summaries put it under Airbnb, and Uber's Docstore is built on top of it.
