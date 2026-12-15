@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Redis in Payment Systems: Fast helper next to the ledger, not instead of it</title>
+  <desc>Timeline, strengths and watch-outs for Redis in Payment Systems. Use it for locks, checkpoints and caches; the ledger stays elsewhere.</desc>
+  <rect width="1200" height="900" rx="24" fill="#0f172a"/>
+  <text x="600" y="82" text-anchor="middle" font-size="46" font-weight="700" fill="#f8fafc">Redis in Payment Systems</text>
+  <text x="600" y="122" text-anchor="middle" font-size="22" fill="#94a3b8">Fast helper next to the ledger, not instead of it</text>
+  <line x1="150" y1="205" x2="1050" y2="205" stroke="#334155" stroke-width="4"/>
+  <circle cx="200" cy="205" r="14" fill="#f43f5e"/>
+  <text x="200" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#f43f5e">2009</text>
+  <text x="200" y="250" text-anchor="middle" font-size="19" fill="#cbd5e1">First release,</text>
+  <text x="200" y="276" text-anchor="middle" font-size="19" fill="#cbd5e1">BSD license</text>
+  <circle cx="600" cy="205" r="14" fill="#f43f5e"/>
+  <text x="600" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#f43f5e">2020</text>
+  <text x="600" y="250" text-anchor="middle" font-size="19" fill="#cbd5e1">Sanfilippo steps</text>
+  <text x="600" y="276" text-anchor="middle" font-size="19" fill="#cbd5e1">back</text>
+  <circle cx="1000" cy="205" r="14" fill="#f43f5e"/>
+  <text x="1000" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#f43f5e">2024</text>
+  <text x="1000" y="250" text-anchor="middle" font-size="19" fill="#cbd5e1">Source-available;</text>
+  <text x="1000" y="276" text-anchor="middle" font-size="19" fill="#cbd5e1">Valkey fork</text>
+  <rect x="40" y="320" width="540" height="380" rx="16" fill="#1e293b" stroke="#f43f5e" stroke-width="3"/>
+  <text x="70" y="375" font-size="30" font-weight="700" fill="#f43f5e">Strengths</text>
+  <circle cx="80" cy="442" r="7" fill="#f43f5e"/>
+  <text x="102" y="450" font-size="24" fill="#e2e8f0">Very low latency</text>
+  <circle cx="80" cy="522" r="7" fill="#f43f5e"/>
+  <text x="102" y="530" font-size="24" fill="#e2e8f0">Atomic operations, built-in expiry</text>
+  <circle cx="80" cy="602" r="7" fill="#f43f5e"/>
+  <text x="102" y="610" font-size="24" fill="#e2e8f0">Locks, checkpoints, caches</text>
+  <rect x="620" y="320" width="540" height="380" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+  <text x="650" y="375" font-size="30" font-weight="700" fill="#fbbf24">Watch out for</text>
+  <circle cx="660" cy="442" r="7" fill="#fbbf24"/>
+  <text x="682" y="450" font-size="24" fill="#e2e8f0">Durability is limited</text>
+  <circle cx="660" cy="522" r="7" fill="#fbbf24"/>
+  <text x="682" y="530" font-size="24" fill="#e2e8f0">Asynchronous replication</text>
+  <circle cx="660" cy="602" r="7" fill="#fbbf24"/>
+  <text x="682" y="610" font-size="24" fill="#e2e8f0">A lock is not safety</text>
+  <rect x="40" y="740" width="1120" height="110" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="600" y="805" text-anchor="middle" font-size="26" fill="#f8fafc">Use it for locks, checkpoints and caches; the ledger stays elsewhere</text>
+</svg>

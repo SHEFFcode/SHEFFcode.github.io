@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>MongoDB and DocDB: A document database turned into a platform</title>
+  <desc>Timeline, strengths and watch-outs for MongoDB and DocDB. In the series: Stripe’s DocDB, 2,000+ shards behind a proxy.</desc>
+  <rect width="1200" height="900" rx="24" fill="#0f172a"/>
+  <text x="600" y="82" text-anchor="middle" font-size="46" font-weight="700" fill="#f8fafc">MongoDB and DocDB</text>
+  <text x="600" y="122" text-anchor="middle" font-size="22" fill="#94a3b8">A document database turned into a platform</text>
+  <line x1="150" y1="205" x2="1050" y2="205" stroke="#334155" stroke-width="4"/>
+  <circle cx="200" cy="205" r="14" fill="#34d399"/>
+  <text x="200" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#34d399">2007</text>
+  <text x="200" y="250" text-anchor="middle" font-size="19" fill="#cbd5e1">10gen founded</text>
+  <circle cx="600" cy="205" r="14" fill="#34d399"/>
+  <text x="600" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#34d399">2009</text>
+  <text x="600" y="250" text-anchor="middle" font-size="19" fill="#cbd5e1">Released as</text>
+  <text x="600" y="276" text-anchor="middle" font-size="19" fill="#cbd5e1">open source</text>
+  <circle cx="1000" cy="205" r="14" fill="#34d399"/>
+  <text x="1000" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#34d399">2018</text>
+  <text x="1000" y="250" text-anchor="middle" font-size="19" fill="#cbd5e1">Transactions in 4.0,</text>
+  <text x="1000" y="276" text-anchor="middle" font-size="19" fill="#cbd5e1">SSPL license</text>
+  <rect x="40" y="320" width="540" height="380" rx="16" fill="#1e293b" stroke="#34d399" stroke-width="3"/>
+  <text x="70" y="375" font-size="30" font-weight="700" fill="#34d399">Strengths</text>
+  <circle cx="80" cy="442" r="7" fill="#34d399"/>
+  <text x="102" y="450" font-size="24" fill="#e2e8f0">Flexible schema</text>
+  <circle cx="80" cy="522" r="7" fill="#34d399"/>
+  <text x="102" y="530" font-size="24" fill="#e2e8f0">Single-document atomicity</text>
+  <circle cx="80" cy="602" r="7" fill="#34d399"/>
+  <text x="102" y="610" font-size="24" fill="#e2e8f0">Sharding is part of the design</text>
+  <rect x="620" y="320" width="540" height="380" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+  <text x="650" y="375" font-size="30" font-weight="700" fill="#fbbf24">Watch out for</text>
+  <circle cx="660" cy="442" r="7" fill="#fbbf24"/>
+  <text x="682" y="450" font-size="24" fill="#e2e8f0">Integrity rules live in your code</text>
+  <circle cx="660" cy="522" r="7" fill="#fbbf24"/>
+  <text x="682" y="530" font-size="24" fill="#e2e8f0">Shard key is hard to change</text>
+  <circle cx="660" cy="602" r="7" fill="#fbbf24"/>
+  <text x="682" y="610" font-size="24" fill="#e2e8f0">Cross-shard transactions cost latency</text>
+  <rect x="40" y="740" width="1120" height="110" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="600" y="805" text-anchor="middle" font-size="26" fill="#f8fafc">In the series: Stripe’s DocDB, 2,000+ shards behind a proxy</text>
+</svg>

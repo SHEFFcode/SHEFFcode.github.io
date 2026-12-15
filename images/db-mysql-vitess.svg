@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>MySQL, Vitess and MyRocks: MySQL underneath, a routing layer on top</title>
+  <desc>Timeline, strengths and watch-outs for MySQL, Vitess and MyRocks. In the series: Cash App (Vitess), Shopify (pods), Uber (MyRocks).</desc>
+  <rect width="1200" height="900" rx="24" fill="#0f172a"/>
+  <text x="600" y="82" text-anchor="middle" font-size="46" font-weight="700" fill="#f8fafc">MySQL, Vitess and MyRocks</text>
+  <text x="600" y="122" text-anchor="middle" font-size="22" fill="#94a3b8">MySQL underneath, a routing layer on top</text>
+  <line x1="150" y1="205" x2="1050" y2="205" stroke="#334155" stroke-width="4"/>
+  <circle cx="200" cy="205" r="14" fill="#2dd4bf"/>
+  <text x="200" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#2dd4bf">1995</text>
+  <text x="200" y="250" text-anchor="middle" font-size="19" fill="#cbd5e1">First MySQL release</text>
+  <text x="200" y="276" text-anchor="middle" font-size="19" fill="#cbd5e1">(MySQL AB)</text>
+  <circle cx="600" cy="205" r="14" fill="#2dd4bf"/>
+  <text x="600" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#2dd4bf">2008</text>
+  <text x="600" y="250" text-anchor="middle" font-size="19" fill="#cbd5e1">Sun buys MySQL AB</text>
+  <text x="600" y="276" text-anchor="middle" font-size="19" fill="#cbd5e1">for about $1B</text>
+  <circle cx="1000" cy="205" r="14" fill="#2dd4bf"/>
+  <text x="1000" y="175" text-anchor="middle" font-size="26" font-weight="700" fill="#2dd4bf">2016</text>
+  <text x="1000" y="250" text-anchor="middle" font-size="19" fill="#cbd5e1">MyRocks: LSM engine,</text>
+  <text x="1000" y="276" text-anchor="middle" font-size="19" fill="#cbd5e1">about 50% less storage</text>
+  <rect x="40" y="320" width="540" height="380" rx="16" fill="#1e293b" stroke="#2dd4bf" stroke-width="3"/>
+  <text x="70" y="375" font-size="30" font-weight="700" fill="#2dd4bf">Strengths</text>
+  <circle cx="80" cy="442" r="7" fill="#2dd4bf"/>
+  <text x="102" y="450" font-size="24" fill="#e2e8f0">Mature transactions (InnoDB)</text>
+  <circle cx="80" cy="522" r="7" fill="#2dd4bf"/>
+  <text x="102" y="530" font-size="24" fill="#e2e8f0">Fast primary-key access</text>
+  <circle cx="80" cy="602" r="7" fill="#2dd4bf"/>
+  <text x="102" y="610" font-size="24" fill="#e2e8f0">Vitess or pods to scale out</text>
+  <rect x="620" y="320" width="540" height="380" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+  <text x="650" y="375" font-size="30" font-weight="700" fill="#fbbf24">Watch out for</text>
+  <circle cx="660" cy="442" r="7" fill="#fbbf24"/>
+  <text x="682" y="450" font-size="24" fill="#e2e8f0">No native horizontal scaling</text>
+  <circle cx="660" cy="522" r="7" fill="#fbbf24"/>
+  <text x="682" y="530" font-size="24" fill="#e2e8f0">Cross-shard atomicity is yours</text>
+  <circle cx="660" cy="602" r="7" fill="#fbbf24"/>
+  <text x="682" y="610" font-size="24" fill="#e2e8f0">Locking surprises</text>
+  <rect x="40" y="740" width="1120" height="110" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="600" y="805" text-anchor="middle" font-size="26" fill="#f8fafc">In the series: Cash App (Vitess), Shopify (pods), Uber (MyRocks)</text>
+</svg>
