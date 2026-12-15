@@ -5,7 +5,7 @@ description: "Small PRs, clear tickets, RFCs before code, human review, approval
 date: 2026-12-15 10:30:00 -0500
 image: '/images/ai-software-engineering-fundamentals.svg'
 image_caption: 'The engineering loop is unchanged; agents only change who does the typing'
-tags: [AI, Fundamentals]
+tags: [AI, Fundamentals, Leadership]
 ---
 
 Coding agents make writing code cheap. They do not make a wrong change cheap to find, review, approve, ship or undo. Everything we learned over decades of building software exists to control those costs, and none of it has expired.
