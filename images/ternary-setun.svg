@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Balanced ternary digits minus, zero and plus">
+  <rect width="1200" height="630" fill="#14213d"/>
+  <text x="600" y="120" text-anchor="middle" font-family="Georgia, serif" font-size="46" fill="#fca311">Setun 1958 &#8594; BitNet 2024</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="150" text-anchor="middle" font-weight="bold">
+    <rect x="170" y="190" width="260" height="260" rx="28" fill="#e5e5e5"/>
+    <text x="300" y="360" fill="#14213d">&#8722;1</text>
+    <rect x="470" y="190" width="260" height="260" rx="28" fill="#e5e5e5"/>
+    <text x="600" y="360" fill="#14213d">0</text>
+    <rect x="770" y="190" width="260" height="260" rx="28" fill="#fca311"/>
+    <text x="900" y="360" fill="#14213d">+1</text>
+  </g>
+  <text x="600" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#e5e5e5">Three states per digit, with the sign built in</text>
+</svg>
