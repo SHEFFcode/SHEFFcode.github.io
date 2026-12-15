@@ -17,7 +17,7 @@ Enterprise financial AI applications demand:
 
 In this ninth installment of our **Polyglot Fintech Architecture Series**, we compare how **Python 3.14+ (LangChain & Pydantic)**, **Ruby on Rails 8.0+ (`langchainrb`)**, **Spring Boot 4.0+ (Spring AI)**, and **Rust 1.85+ (`rig-core`)** build production-grade financial agents. Every example calls **Anthropic Claude through Amazon Bedrock**, so credentials, model access, and audit logging all live in AWS rather than in a separate vendor account.
 
-> **A note on "zero hallucination."** Tool calling keeps the model from *inventing* a balance, but it does not make the model infallible. The model still chooses which tool to call, with which arguments, and then words the answer. Treat the tool result as the source of truth, validate outputs against a schema, and never let the model pick identifiers it hasn't been authorized to see (see "Production Guardrails" below).
+**A note on "zero hallucination."** Tool calling keeps the model from *inventing* a balance, but it does not make the model infallible. The model still chooses which tool to call, with which arguments, and then words the answer. Treat the tool result as the source of truth, validate outputs against a schema, and never let the model pick identifiers it hasn't been authorized to see (see "Production Guardrails" below).
 
 ---
 
@@ -464,7 +464,7 @@ public class AssistantController {
 }
 ```
 
-> Spring AI may wrap the AWS SDK exception, so verify which exception type reaches your handler in your version. Likewise, confirm that your Spring AI version's auto-configuration picks up a user-defined `ToolCallingManager` bean, and the package of `ToolCallLimitExceededException`.
+Spring AI may wrap the AWS SDK exception, so verify which exception type reaches your handler in your version. Likewise, confirm that your Spring AI version's auto-configuration picks up a user-defined `ToolCallingManager` bean, and the package of `ToolCallLimitExceededException`.
 
 ---
 
@@ -669,11 +669,11 @@ pub async fn ask_handler(
 //   let app = Router::new().route("/api/assistant/ask", post(ask_handler)).with_state(state);
 ```
 
-> **Maturity note:** `rig-core` is still early and less mature than the Python, Java, and Ruby options above. Rust has no standard AI framework yet, and Rig is one of several. Its ecosystem, documentation, and integrations are smaller, and the Bedrock provider is a separate companion crate. For a production banking workload, weigh it against calling Bedrock's Converse API directly with the official `aws-sdk-bedrockruntime` crate, which is the more stable, AWS-supported path at the cost of writing the tool-use loop yourself.
->
-> **Task-local caveat:** the context is visible only to code running in the same Tokio task as `run_banking_agent`. If a framework version ever runs tool calls on a spawned task, `REQUEST_CTX` won't be set and the tool fails closed with `MissingContext` instead of reading the wrong customer's data. Verify this with an integration test against your pinned `rig-core` version.
->
-> **Version caveat:** `rig-core` is pre-1.0 and its trait signatures (for example `Tool::Error`, the shape of `ToolDefinition::parameters`, and the multi-turn prompt builder) have shifted between releases. Pin exact versions and check the `rig-bedrock` examples for the release you use.
+**Maturity note:** `rig-core` is still early and less mature than the Python, Java, and Ruby options above. Rust has no standard AI framework yet, and Rig is one of several. Its ecosystem, documentation, and integrations are smaller, and the Bedrock provider is a separate companion crate. For a production banking workload, weigh it against calling Bedrock's Converse API directly with the official `aws-sdk-bedrockruntime` crate, which is the more stable, AWS-supported path at the cost of writing the tool-use loop yourself.
+
+**Task-local caveat:** the context is visible only to code running in the same Tokio task as `run_banking_agent`. If a framework version ever runs tool calls on a spawned task, `REQUEST_CTX` won't be set and the tool fails closed with `MissingContext` instead of reading the wrong customer's data. Verify this with an integration test against your pinned `rig-core` version.
+
+**Version caveat:** `rig-core` is pre-1.0 and its trait signatures (for example `Tool::Error`, the shape of `ToolDefinition::parameters`, and the multi-turn prompt builder) have shifted between releases. Pin exact versions and check the `rig-bedrock` examples for the release you use.
 
 ---
 
