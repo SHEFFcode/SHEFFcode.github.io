@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Cache lines, false sharing and memory barriers across Java, Python, Ruby and Rust</title>
+  <desc>Two cores writing two counters that share one 64-byte cache line make the line bounce between cores; padding or sharding gives each core its own line. Cache coherence keeps copies in sync through Modified, Exclusive, Shared and Invalid states, while memory ordering is a separate problem: x86 is strongly ordered and ARM64 is weakly ordered. Java, Python, Ruby and Rust each offer different primitives.</desc>
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker>
+  </defs>
+  <rect width="1200" height="900" rx="24" fill="#0f172a"/>
+  <text x="600" y="76" text-anchor="middle" font-size="40" font-weight="700" fill="#f8fafc">Cache Lines, False Sharing &amp; Memory Barriers</text>
+  <text x="600" y="114" text-anchor="middle" font-size="21" fill="#94a3b8">One hardware fact, two problems: sharing and ordering</text>
+  <rect x="40" y="146" width="1120" height="300" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <line x1="600" y1="168" x2="600" y2="424" stroke="#334155" stroke-width="2"/>
+  <text x="330" y="184" text-anchor="middle" font-size="22" font-weight="700" fill="#f87171">False sharing</text>
+  <rect x="180" y="200" width="130" height="48" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+  <text x="245" y="231" text-anchor="middle" font-size="20" fill="#f8fafc">Core 0</text>
+  <rect x="350" y="200" width="130" height="48" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+  <text x="415" y="231" text-anchor="middle" font-size="20" fill="#f8fafc">Core 1</text>
+  <path d="M245 250 V324" stroke="#f87171" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#r)"/>
+  <path d="M415 250 V324" stroke="#f87171" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#r)"/>
+  <rect x="160" y="330" width="340" height="52" rx="10" fill="#0f172a" stroke="#f87171" stroke-width="3"/>
+  <rect x="162" y="332" width="168" height="48" rx="8" fill="#f87171"/>
+  <rect x="330" y="332" width="168" height="48" rx="8" fill="#fbbf24"/>
+  <text x="246" y="364" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">settled</text>
+  <text x="414" y="364" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">failed</text>
+  <text x="330" y="414" text-anchor="middle" font-size="16" fill="#cbd5e1">one 64-byte line bounces between cores on every write</text>
+  <text x="870" y="184" text-anchor="middle" font-size="22" font-weight="700" fill="#34d399">Padded or sharded</text>
+  <rect x="700" y="200" width="130" height="48" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+  <text x="765" y="231" text-anchor="middle" font-size="20" fill="#f8fafc">Core 0</text>
+  <rect x="910" y="200" width="130" height="48" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+  <text x="975" y="231" text-anchor="middle" font-size="20" fill="#f8fafc">Core 1</text>
+  <path d="M765 250 V324" stroke="#34d399" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <path d="M975 250 V324" stroke="#34d399" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <rect x="700" y="330" width="130" height="52" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="3"/>
+  <rect x="702" y="332" width="126" height="48" rx="8" fill="#f87171"/>
+  <text x="765" y="364" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">settled</text>
+  <rect x="910" y="330" width="130" height="52" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="3"/>
+  <rect x="912" y="332" width="126" height="48" rx="8" fill="#fbbf24"/>
+  <text x="975" y="364" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">failed</text>
+  <text x="870" y="414" text-anchor="middle" font-size="16" fill="#cbd5e1">each core owns its line: no traffic between them</text>
+  <rect x="40" y="466" width="1120" height="124" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <line x1="600" y1="484" x2="600" y2="574" stroke="#334155" stroke-width="2"/>
+  <text x="70" y="496" font-size="16" fill="#94a3b8">Coherence: the hardware keeps every core's copy in sync (MESI)</text>
+  <rect x="70" y="512" width="118" height="46" rx="10" fill="#0f172a" stroke="#f87171" stroke-width="3"/>
+  <text x="129" y="542" text-anchor="middle" font-size="17" font-weight="700" fill="#f87171">Modified</text>
+  <rect x="198" y="512" width="118" height="46" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+  <text x="257" y="542" text-anchor="middle" font-size="17" font-weight="700" fill="#fbbf24">Exclusive</text>
+  <rect x="326" y="512" width="118" height="46" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="3"/>
+  <text x="385" y="542" text-anchor="middle" font-size="17" font-weight="700" fill="#34d399">Shared</text>
+  <rect x="454" y="512" width="118" height="46" rx="10" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/>
+  <text x="513" y="542" text-anchor="middle" font-size="17" font-weight="700" fill="#94a3b8">Invalid</text>
+  <text x="630" y="496" font-size="16" fill="#94a3b8">Ordering: when other cores see writes (a separate problem)</text>
+  <rect x="630" y="512" width="236" height="46" rx="10" fill="#0f172a" stroke="#2dd4bf" stroke-width="3"/>
+  <text x="748" y="542" text-anchor="middle" font-size="17" font-weight="700" fill="#2dd4bf">x86-64: strong (TSO)</text>
+  <rect x="884" y="512" width="246" height="46" rx="10" fill="#0f172a" stroke="#fb923c" stroke-width="3"/>
+  <text x="1007" y="542" text-anchor="middle" font-size="17" font-weight="700" fill="#fb923c">ARM64: weak, needs barriers</text>
+  <rect x="40" y="616" width="262" height="150" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <text x="171" y="652" text-anchor="middle" font-size="24" font-weight="700" fill="#38bdf8">Java</text>
+  <text x="171" y="686" text-anchor="middle" font-size="16" fill="#cbd5e1">volatile · final · VarHandle</text>
+  <text x="171" y="714" text-anchor="middle" font-size="16" fill="#cbd5e1">@Contended · LongAdder</text>
+  <text x="171" y="742" text-anchor="middle" font-size="16" fill="#cbd5e1">formal memory model</text>
+  <rect x="326" y="616" width="262" height="150" rx="14" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+  <text x="457" y="652" text-anchor="middle" font-size="24" font-weight="700" fill="#fbbf24">Python</text>
+  <text x="457" y="686" text-anchor="middle" font-size="16" fill="#cbd5e1">GIL or free-threaded locks</text>
+  <text x="457" y="714" text-anchor="middle" font-size="16" fill="#cbd5e1">no padding control</text>
+  <text x="457" y="742" text-anchor="middle" font-size="16" fill="#cbd5e1">informal guarantees</text>
+  <rect x="612" y="616" width="262" height="150" rx="14" fill="#1e293b" stroke="#f87171" stroke-width="3"/>
+  <text x="743" y="652" text-anchor="middle" font-size="24" font-weight="700" fill="#f87171">Ruby</text>
+  <text x="743" y="686" text-anchor="middle" font-size="16" fill="#cbd5e1">GVL · Ractors</text>
+  <text x="743" y="714" text-anchor="middle" font-size="16" fill="#cbd5e1">frozen = safe to share</text>
+  <text x="743" y="742" text-anchor="middle" font-size="16" fill="#cbd5e1">no padding control</text>
+  <rect x="898" y="616" width="262" height="150" rx="14" fill="#1e293b" stroke="#fb923c" stroke-width="3"/>
+  <text x="1029" y="652" text-anchor="middle" font-size="24" font-weight="700" fill="#fb923c">Rust</text>
+  <text x="1029" y="686" text-anchor="middle" font-size="16" fill="#cbd5e1">Ordering::Acquire / Release</text>
+  <text x="1029" y="714" text-anchor="middle" font-size="16" fill="#cbd5e1">CachePadded · repr(align)</text>
+  <text x="1029" y="742" text-anchor="middle" font-size="16" fill="#cbd5e1">Arc counts are hot</text>
+  <text x="600" y="814" text-anchor="middle" font-size="22" font-weight="600" fill="#f8fafc">Write on your own line. Share immutable data.</text>
+  <text x="600" y="852" text-anchor="middle" font-size="16" fill="#64748b">Polyglot Fintech Architecture Series · Part 16</text>
+</svg>

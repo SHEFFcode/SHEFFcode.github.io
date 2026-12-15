@@ -86,7 +86,7 @@
 <text x="517" y="48" text-anchor="end" font-size="17" fill="#94a3b8">26+</text>
 <text x="32" y="86" font-size="19" font-weight="600" fill="#e2e8f0">References today, Valhalla next</text>
 <circle cx="38" cy="113" r="4" fill="#38bdf8"/><text x="52" y="118" font-size="16" fill="#cbd5e1">List&lt;T&gt; is references; long[] is packed</text>
-<circle cx="38" cy="143" r="4" fill="#38bdf8"/><text x="52" y="148" font-size="16" fill="#cbd5e1">JEP 401 value classes: JVM may flatten</text>
+<circle cx="38" cy="143" r="4" fill="#38bdf8"/><text x="52" y="148" font-size="16" fill="#cbd5e1">Valhalla: Cents[] may flatten, List stays refs</text>
 </g>
 <g transform="translate(615,636)">
 <rect width="545" height="170" rx="16" fill="#1e293b" stroke="#fb923c" stroke-opacity="0.55" stroke-width="2"/>
