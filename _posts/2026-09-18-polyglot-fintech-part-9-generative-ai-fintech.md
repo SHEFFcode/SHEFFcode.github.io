@@ -5,7 +5,7 @@ description: "Zero-hallucination financial AI agents and deterministic Tool Call
 date: 2026-09-18 10:00:00 -0500
 image: '/images/enterprise-ai-banking.svg'
 image_caption: 'Claude on Amazon Bedrock: authenticated request, shared agent, ownership-checked tool call, audited response'
-tags: [Tradeoffs]
+tags: [Tradeoffs, AI]
 ---
 
 Generative AI in consumer products is often forgiving—a slightly inaccurate travel recommendation or creative phrasing is acceptable. In **banking and wealth management**, an AI hallucination is unacceptable. If an AI financial assistant hallucinates a client's available account balance as \$45,000 instead of \$4,500, or approves an unauthorized wire transfer, the financial institution faces catastrophic legal liability.
