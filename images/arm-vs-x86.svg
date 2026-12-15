@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>ARM64 versus x86-64: fixed-width versus variable-width instructions, decode width, registers, clock speed and memory</title>
+  <desc>Two columns compare ARM64 and Apple Silicon with x86-64 from Intel and AMD. ARM uses fixed 32-bit instructions, decodes 8 to 9 per cycle, has 31 registers, runs at moderate clocks and uses unified memory. x86 uses variable 1 to 15 byte instructions, decodes 6 to 8 per cycle, has 16 registers, reaches higher clocks and uses DDR5 plus a discrete GPU over PCIe.</desc>
+  <rect width="1200" height="900" rx="24" fill="#0f172a"/>
+  <text x="600" y="78" text-anchor="middle" font-size="44" font-weight="700" fill="#f8fafc">ARM vs x86</text>
+  <text x="600" y="116" text-anchor="middle" font-size="21" fill="#94a3b8">Wide and efficient versus narrow and fast</text>
+  <rect x="40" y="146" width="540" height="56" rx="14" fill="#1e293b" stroke="#2dd4bf" stroke-width="3"/>
+  <text x="310" y="182" text-anchor="middle" font-size="24" font-weight="700" fill="#2dd4bf">ARM64<tspan font-size="17" font-weight="400" fill="#94a3b8"> · Apple Silicon</tspan></text>
+  <rect x="620" y="146" width="540" height="56" rx="14" fill="#1e293b" stroke="#fb923c" stroke-width="3"/>
+  <text x="890" y="182" text-anchor="middle" font-size="24" font-weight="700" fill="#fb923c">x86-64<tspan font-size="17" font-weight="400" fill="#94a3b8"> · Intel / AMD</tspan></text>
+  <rect x="40" y="218" width="540" height="116" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="60" y="244" font-size="15" fill="#94a3b8">Instruction stream</text>
+  <rect x="620" y="218" width="540" height="116" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="640" y="244" font-size="15" fill="#94a3b8">Instruction stream</text>
+  <rect x="60" y="256" width="54" height="36" rx="6" fill="#2dd4bf" fill-opacity="0.85"/>
+  <rect x="120" y="256" width="54" height="36" rx="6" fill="#2dd4bf" fill-opacity="0.85"/>
+  <rect x="180" y="256" width="54" height="36" rx="6" fill="#2dd4bf" fill-opacity="0.85"/>
+  <rect x="240" y="256" width="54" height="36" rx="6" fill="#2dd4bf" fill-opacity="0.85"/>
+  <rect x="300" y="256" width="54" height="36" rx="6" fill="#2dd4bf" fill-opacity="0.85"/>
+  <rect x="360" y="256" width="54" height="36" rx="6" fill="#2dd4bf" fill-opacity="0.85"/>
+  <rect x="420" y="256" width="54" height="36" rx="6" fill="#2dd4bf" fill-opacity="0.85"/>
+  <rect x="480" y="256" width="54" height="36" rx="6" fill="#2dd4bf" fill-opacity="0.85"/>
+  <text x="310" y="318" text-anchor="middle" font-size="16" fill="#cbd5e1">every instruction is 4 bytes: slice and decode in parallel</text>
+  <rect x="640" y="256" width="22" height="36" rx="6" fill="#fb923c" fill-opacity="0.85"/>
+  <rect x="668" y="256" width="80" height="36" rx="6" fill="#fb923c" fill-opacity="0.85"/>
+  <rect x="754" y="256" width="44" height="36" rx="6" fill="#fb923c" fill-opacity="0.85"/>
+  <rect x="804" y="256" width="120" height="36" rx="6" fill="#fb923c" fill-opacity="0.85"/>
+  <rect x="930" y="256" width="30" height="36" rx="6" fill="#fb923c" fill-opacity="0.85"/>
+  <rect x="966" y="256" width="96" height="36" rx="6" fill="#fb923c" fill-opacity="0.85"/>
+  <rect x="1068" y="256" width="36" height="36" rx="6" fill="#fb923c" fill-opacity="0.85"/>
+  <text x="890" y="318" text-anchor="middle" font-size="16" fill="#cbd5e1">1 to 15 bytes: find the boundaries first, then decode</text>
+  <rect x="40" y="352" width="540" height="70" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="60" y="378" font-size="14" fill="#94a3b8">Instruction size</text>
+  <text x="60" y="407" font-size="26" font-weight="700" fill="#2dd4bf">Fixed 32-bit</text>
+  <rect x="620" y="352" width="540" height="70" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="640" y="378" font-size="14" fill="#94a3b8">Instruction size</text>
+  <text x="640" y="407" font-size="26" font-weight="700" fill="#fb923c">Variable 1–15 bytes</text>
+  <rect x="40" y="432" width="540" height="70" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="60" y="458" font-size="14" fill="#94a3b8">Decode width</text>
+  <text x="60" y="487" font-size="26" font-weight="700" fill="#2dd4bf">8–9 per cycle</text>
+  <rect x="620" y="432" width="540" height="70" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="640" y="458" font-size="14" fill="#94a3b8">Decode width</text>
+  <text x="640" y="487" font-size="26" font-weight="700" fill="#fb923c">6–8 per cycle</text>
+  <rect x="40" y="512" width="540" height="70" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="60" y="538" font-size="14" fill="#94a3b8">General purpose registers</text>
+  <text x="60" y="567" font-size="26" font-weight="700" fill="#2dd4bf">31 × 64-bit</text>
+  <rect x="620" y="512" width="540" height="70" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="640" y="538" font-size="14" fill="#94a3b8">General purpose registers</text>
+  <text x="640" y="567" font-size="26" font-weight="700" fill="#fb923c">16 × 64-bit</text>
+  <rect x="40" y="592" width="540" height="70" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="60" y="618" font-size="14" fill="#94a3b8">Peak clock speed</text>
+  <text x="60" y="647" font-size="26" font-weight="700" fill="#2dd4bf">3.8–4.5 GHz</text>
+  <rect x="620" y="592" width="540" height="70" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="640" y="618" font-size="14" fill="#94a3b8">Peak clock speed</text>
+  <text x="640" y="647" font-size="26" font-weight="700" fill="#fb923c">5.4–6.2 GHz</text>
+  <rect x="40" y="672" width="540" height="70" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="60" y="698" font-size="14" fill="#94a3b8">Memory</text>
+  <text x="60" y="727" font-size="22" font-weight="700" fill="#2dd4bf">Unified, zero-copy</text>
+  <rect x="620" y="672" width="540" height="70" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="640" y="698" font-size="14" fill="#94a3b8">Memory</text>
+  <text x="640" y="727" font-size="22" font-weight="700" fill="#fb923c">DDR5 + discrete GPU over PCIe</text>
+  <text x="600" y="800" text-anchor="middle" font-size="22" font-weight="600" fill="#f8fafc">Performance = clock frequency × instructions per cycle</text>
+  <text x="600" y="836" text-anchor="middle" font-size="19" fill="#94a3b8">ARM bets on a wide core at a moderate clock. x86 bets on a narrower core at a high clock.</text>
+</svg>
