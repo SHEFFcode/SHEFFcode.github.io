@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="The engineering loop with an AI agent: RFC, ticket, small PR, review, CI security review, deploy watch and automated fix PRs, with a shared source of truth underneath and provenance, supply chain checks, data classification, cost control and human learning around every change">
+  <rect width="1200" height="630" fill="#0b132b"/>
+  <text x="600" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#f4f1de">The loop did not change. The typist did.</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="middle" fill="#0b132b" font-weight="bold">
+    <rect x="46" y="100" width="136" height="80" rx="16" fill="#5bc0be"/><text x="114" y="150">RFC</text>
+    <rect x="208" y="100" width="136" height="80" rx="16" fill="#5bc0be"/><text x="276" y="150">Ticket</text>
+    <rect x="370" y="100" width="136" height="80" rx="16" fill="#f4a261"/><text x="438" y="150">Small PR</text>
+    <rect x="532" y="100" width="136" height="80" rx="16" fill="#e76f51"/><text x="600" y="150">Review</text>
+    <rect x="694" y="100" width="136" height="80" rx="16" fill="#e76f51"/><text x="762" y="150">CI + Sec</text>
+    <rect x="856" y="100" width="136" height="80" rx="16" fill="#f4a261"/><text x="924" y="150">Deploy</text>
+    <rect x="1018" y="100" width="136" height="80" rx="16" fill="#f4a261"/><text x="1086" y="150">Fix</text>
+  </g>
+  <g stroke="#f4f1de" stroke-width="4" fill="none">
+    <path d="M184 140 H202"/>
+    <path d="M346 140 H364"/>
+    <path d="M508 140 H526"/>
+    <path d="M670 140 H688"/>
+    <path d="M832 140 H850"/>
+    <path d="M994 140 H1012"/>
+  </g>
+  <g fill="#f4f1de">
+    <path d="M206 140 l-12 -8 v16z"/>
+    <path d="M368 140 l-12 -8 v16z"/>
+    <path d="M530 140 l-12 -8 v16z"/>
+    <path d="M692 140 l-12 -8 v16z"/>
+    <path d="M854 140 l-12 -8 v16z"/>
+    <path d="M1016 140 l-12 -8 v16z"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#f4f1de">
+    <text x="114" y="208">humans agree</text>
+    <text x="276" y="208">readable + AC</text>
+    <text x="438" y="208">~500 lines</text>
+    <text x="600" y="208">human approves</text>
+    <text x="762" y="208">every change</text>
+    <text x="924" y="208">watched, gated</text>
+    <text x="1086" y="208">draft fix PRs</text>
+  </g>
+  <path d="M1086 222 V246 H114 V226" fill="none" stroke="#f4a261" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M114 222 l-8 12 h16z" fill="#f4a261"/>
+  <rect x="470" y="232" width="260" height="28" fill="#0b132b"/>
+  <text x="600" y="253" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#f4a261">production feedback closes the loop</text>
+  <rect x="46" y="282" width="1108" height="84" rx="20" fill="none" stroke="#5bc0be" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="600" y="320" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="bold" fill="#5bc0be">Shared source of truth + grounding</text>
+  <text x="600" y="351" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#f4f1de">specs, team docs, live system state, company modules</text>
+  <text x="600" y="402" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#f4f1de" letter-spacing="1">AROUND EVERY CHANGE</text>
+  <rect x="46" y="418" width="204" height="108" rx="16" fill="none" stroke="#5bc0be" stroke-width="3"/>
+  <text x="148" y="454" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#5bc0be">Provenance</text>
+  <text x="148" y="484" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#f4f1de">which agent, model,</text>
+  <text x="148" y="508" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#f4f1de">who approved</text>
+  <rect x="270" y="418" width="204" height="108" rx="16" fill="none" stroke="#f4a261" stroke-width="3"/>
+  <text x="372" y="454" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#f4a261">Supply chain</text>
+  <text x="372" y="484" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#f4f1de">verify every</text>
+  <text x="372" y="508" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#f4f1de">dependency</text>
+  <rect x="494" y="418" width="204" height="108" rx="16" fill="none" stroke="#e76f51" stroke-width="3"/>
+  <text x="596" y="454" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#e76f51">Data classification</text>
+  <text x="596" y="484" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#f4f1de">owner + permitted</text>
+  <text x="596" y="508" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#f4f1de">purpose per product</text>
+  <rect x="718" y="418" width="204" height="108" rx="16" fill="none" stroke="#f4a261" stroke-width="3"/>
+  <text x="820" y="454" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#f4a261">Cost (FinOps)</text>
+  <text x="820" y="484" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#f4f1de">right model + effort,</text>
+  <text x="820" y="508" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#f4f1de">tagged spend</text>
+  <rect x="942" y="418" width="204" height="108" rx="16" fill="none" stroke="#5bc0be" stroke-width="3"/>
+  <text x="1044" y="454" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#5bc0be">Humans learning</text>
+  <text x="1044" y="484" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#f4f1de">pair, deep dives,</text>
+  <text x="1044" y="508" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#f4f1de">product + user</text>
+  <text x="600" y="584" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#f4a261">AI removes typing, not accountability</text>
+</svg>
