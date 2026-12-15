@@ -5,7 +5,7 @@ title: Career
 
 ## Summary
 
-Principal engineer with 12 years of experience, the last several in fintech and banking: payments, money movement, ACH and a new banking product. Hands-on in Python, Ruby, Java and TypeScript, and has also led teams as an acting manager, hiring, shipping and working with executives, vendors, risk and auditors. Focused on AI-assisted engineering that raises output without lowering quality.
+Principal Software Engineer with 12 years of experience, the last several in fintech and banking: payments, money movement, ACH and a new banking product. Hands-on in Python, Ruby, Java and TypeScript, and has also led teams as an acting manager, hiring, shipping and working with executives, vendors, risk and auditors. Focused on AI-assisted engineering that raises output without lowering quality.
 
 ## Skills
 

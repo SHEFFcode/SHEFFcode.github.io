@@ -11,7 +11,7 @@ When I am not programming, I spend time with the people I love. As a father this
 
 I enjoy running, tennis and biking. 
 
-I learn the timeless Jewish wisdom at Kollel (Ateres Ami)[https://www.ateresami.org/] with my study partners.
+I learn the timeless Jewish wisdom at Kollel [Ateres Ami](https://www.ateresami.org/) with my study partners.
 
 I have have traveled extensively around Asia. I hope to add Latin America and Australia to this list soon.
 
