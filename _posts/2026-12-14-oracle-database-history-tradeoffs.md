@@ -3,9 +3,9 @@ layout: post
 title: "Oracle Database: History, Strengths, Weaknesses, and PayPal's Scale"
 description: "How Larry Ellison, Bob Miner and Ed Oates turned a research paper into a commercial database, and the advantages and disadvantages of Oracle for payment systems."
 date: 2026-12-14 09:10:00 -0500
-image: '/images/payment-ledger-sharding.svg'
+image: '/images/db-oracle-database.svg'
 image_caption: 'The commercial database that carried a generation of financial systems'
-tags: [Product, History, Tradeoffs]
+tags: [Fundamentals]
 ---
 
 Much of the world's money still moves through Oracle. In my comparison of [payment ledger and money movement architectures](/blog/payment-ledger-sharding-architectures/), it appears under PayPal: a 2016 PayPal deck cites more than 800 Oracle databases (I saw that figure only as a search excerpt, so treat it with care).

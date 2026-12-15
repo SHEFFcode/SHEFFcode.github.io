@@ -3,9 +3,9 @@ layout: post
 title: "MongoDB and Stripe's DocDB: History, Strengths, Weaknesses, and Payments at Scale"
 description: "Why the DoubleClick veterans behind 10gen built MongoDB, how Stripe turned MongoDB Community into DocDB, and the advantages and disadvantages of a document database for money."
 date: 2026-12-14 09:30:00 -0500
-image: '/images/payment-ledger-sharding.svg'
+image: '/images/db-mongodb-docdb.svg'
 image_caption: 'A document database, turned into an internal platform with its own proxy and migration service'
-tags: [Product, History, Tradeoffs]
+tags: [Fundamentals]
 ---
 
 The surprise in my comparison of [payment ledger and money movement architectures](/blog/payment-ledger-sharding-architectures/) is that one of the largest payment processors runs on a document database. Stripe's **DocDB** is built on MongoDB Community.
