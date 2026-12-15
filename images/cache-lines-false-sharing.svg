@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Two CPU cores fighting over one 64-byte cache line that holds two unrelated counters, versus each counter on its own line">
+  <rect width="1200" height="630" fill="#101820"/>
+  <text x="600" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#fee715">Two variables, one cache line, two cores</text>
+  <g font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="300" y="130" font-size="26" font-weight="bold" fill="#e94560">False sharing</text>
+    <rect x="70" y="160" width="150" height="70" rx="12" fill="#16213e" stroke="#9aa5b1" stroke-width="3"/>
+    <text x="145" y="203" font-size="24" fill="#f5f5f5">Core 0</text>
+    <rect x="380" y="160" width="150" height="70" rx="12" fill="#16213e" stroke="#9aa5b1" stroke-width="3"/>
+    <text x="455" y="203" font-size="24" fill="#f5f5f5">Core 1</text>
+    <rect x="130" y="330" width="340" height="80" rx="10" fill="#0f3460" stroke="#e94560" stroke-width="4"/>
+    <rect x="130" y="330" width="85" height="80" rx="10" fill="#e94560"/>
+    <rect x="215" y="330" width="85" height="80" fill="#fee715"/>
+    <text x="172" y="379" font-size="19" font-weight="bold" fill="#101820">settled</text>
+    <text x="257" y="379" font-size="19" font-weight="bold" fill="#101820">failed</text>
+    <text x="385" y="379" font-size="19" fill="#f5f5f5">64-byte line</text>
+    <path d="M145 236 V322" stroke="#e94560" stroke-width="4" stroke-dasharray="10 7" fill="none"/>
+    <path d="M455 236 V282 H257 V322" stroke="#e94560" stroke-width="4" stroke-dasharray="10 7" fill="none"/>
+    <text x="300" y="455" font-size="22" fill="#f5f5f5">The line bounces between cores</text>
+    <text x="300" y="486" font-size="22" fill="#f5f5f5">on every write</text>
+
+    <text x="900" y="130" font-size="26" font-weight="bold" fill="#3ddc97">Padded</text>
+    <rect x="690" y="160" width="150" height="70" rx="12" fill="#16213e" stroke="#9aa5b1" stroke-width="3"/>
+    <text x="765" y="203" font-size="24" fill="#f5f5f5">Core 0</text>
+    <rect x="960" y="160" width="150" height="70" rx="12" fill="#16213e" stroke="#9aa5b1" stroke-width="3"/>
+    <text x="1035" y="203" font-size="24" fill="#f5f5f5">Core 1</text>
+    <rect x="690" y="330" width="170" height="80" rx="10" fill="#0f3460" stroke="#3ddc97" stroke-width="4"/>
+    <rect x="690" y="330" width="85" height="80" rx="10" fill="#e94560"/>
+    <text x="732" y="379" font-size="19" font-weight="bold" fill="#101820">settled</text>
+    <rect x="940" y="330" width="170" height="80" rx="10" fill="#0f3460" stroke="#3ddc97" stroke-width="4"/>
+    <rect x="940" y="330" width="85" height="80" rx="10" fill="#fee715"/>
+    <text x="982" y="379" font-size="19" font-weight="bold" fill="#101820">failed</text>
+    <path d="M765 236 V322" stroke="#3ddc97" stroke-width="4" fill="none"/>
+    <path d="M1035 236 V322" stroke="#3ddc97" stroke-width="4" fill="none"/>
+    <text x="900" y="455" font-size="22" fill="#f5f5f5">Each core keeps its own line,</text>
+    <text x="900" y="486" font-size="22" fill="#f5f5f5">no traffic between them</text>
+  </g>
+  <text x="600" y="584" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#fee715">Different variables. Same line. Shared cost.</text>
+</svg>
