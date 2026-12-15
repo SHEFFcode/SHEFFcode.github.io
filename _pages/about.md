@@ -7,7 +7,9 @@ image: '/images/JeremyHero.jpeg'
 image_caption: 'I turn tea into helpful software.'
 ---
 
-When I am not programming, I spend time with the people I love. As a father this usually means my 2 sons and my wonderful wife. I enjoy running, tennis and biking. 
+When I am not programming, I spend time with the people I love. As a father this usually means my 2 sons and my wonderful wife. 
+
+I enjoy running, tennis and biking. 
 
 I learn the timeless Jewish wisdom at Kollel (Ateres Ami)[https://www.ateresami.org/] with my study partners.
 
