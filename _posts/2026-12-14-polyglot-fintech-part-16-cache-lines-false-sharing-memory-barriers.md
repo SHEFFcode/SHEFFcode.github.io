@@ -3,8 +3,8 @@ layout: post
 title: "Polyglot Fintech Part 16: Cache Lines, False Sharing & Memory Barriers: Java, Python, Ruby and Rust"
 description: "Why two threads that never touch the same variable can still slow each other down, why a cache line matters for both pointer chasing and multithreading, and how Java's volatile, final fields, VarHandles and @Contended compare with Python, Ruby and Rust."
 date: 2026-12-14 11:30:00 -0500
-image: '/images/cache-lines-false-sharing.svg'
-image_caption: 'Two counters on one 64-byte line make two cores fight; padding gives each its own'
+image: '/images/cache-lines-sharing-ordering.svg'
+image_caption: 'One cache line, two problems: false sharing between cores, and memory ordering across them'
 tags: [Tradeoffs, Hardware, JVM]
 ---
 
@@ -454,6 +454,10 @@ cargo bench
 * **Use the weakest ordering you can prove,** and the strongest one when you cannot.
 * **Do not rely on x86 behaviour.** Test concurrent code on ARM too.
 * **Layout rules live in [Part 15](/blog/polyglot-fintech-part-15-pointer-chasing-memory-layout/).** Keeping hot data contiguous helps both problems, but that part owns the details.
+
+---
+
+In **Part 17**, we compare the **memory models** themselves: what Java, Rust and free-threaded Python each promise about visibility, ordering and data races, and how Python stays memory safe without a published model.
 
 ---
 

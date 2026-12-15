@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>The modern engineering manager: people leadership, evaluation in the AI era, leading agent fleets, and timeless wisdom</title>
+  <desc>Four cards around a central engineering manager node: people leadership, evaluating engineers in the AI era, leading autonomous agent fleets, and timeless wisdom such as psychological safety and sustainable velocity.</desc>
+  <rect width="1200" height="900" rx="24" fill="#0f172a"/>
+  <text x="600" y="78" text-anchor="middle" font-size="44" font-weight="700" fill="#f8fafc">The Modern Engineering Manager</text>
+  <text x="600" y="116" text-anchor="middle" font-size="21" fill="#94a3b8">People first, judgment over output, humans directing agents</text>
+  <rect x="40" y="160" width="540" height="330" rx="16" fill="#1e293b" stroke="#2dd4bf" stroke-width="3"/>
+  <circle cx="84" cy="210" r="22" fill="#2dd4bf"/><text x="84" y="218" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">1</text>
+  <text x="122" y="219" font-size="28" font-weight="700" fill="#2dd4bf">People Leadership</text>
+  <circle cx="76" cy="284" r="5" fill="#2dd4bf"/><text x="94" y="290" font-size="23" fill="#e2e8f0">Strengths over weaknesses</text>
+  <circle cx="76" cy="334" r="5" fill="#2dd4bf"/><text x="94" y="340" font-size="23" fill="#e2e8f0">Roadmap storytelling</text>
+  <circle cx="76" cy="384" r="5" fill="#2dd4bf"/><text x="94" y="390" font-size="23" fill="#e2e8f0">No surprises, human dignity</text>
+  <circle cx="76" cy="434" r="5" fill="#2dd4bf"/><text x="94" y="440" font-size="23" fill="#e2e8f0">PIPs as an honest tool</text>
+  <rect x="620" y="160" width="540" height="330" rx="16" fill="#1e293b" stroke="#fb923c" stroke-width="3"/>
+  <circle cx="664" cy="210" r="22" fill="#fb923c"/><text x="664" y="218" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">2</text>
+  <text x="702" y="219" font-size="28" font-weight="700" fill="#fb923c">Evaluating in the AI Era</text>
+  <circle cx="656" cy="284" r="5" fill="#fb923c"/><text x="674" y="290" font-size="23" fill="#e2e8f0">Ambiguity spectrum</text>
+  <circle cx="656" cy="334" r="5" fill="#fb923c"/><text x="674" y="340" font-size="23" fill="#e2e8f0">Killer product questions</text>
+  <circle cx="656" cy="384" r="5" fill="#fb923c"/><text x="674" y="390" font-size="23" fill="#e2e8f0">Spot hidden traps in AI code</text>
+  <circle cx="656" cy="434" r="5" fill="#fb923c"/><text x="674" y="440" font-size="23" fill="#e2e8f0">Chavrusa for juniors</text>
+  <rect x="40" y="520" width="540" height="330" rx="16" fill="#1e293b" stroke="#a78bfa" stroke-width="3"/>
+  <circle cx="84" cy="570" r="22" fill="#a78bfa"/><text x="84" y="578" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">3</text>
+  <text x="122" y="579" font-size="28" font-weight="700" fill="#a78bfa">Leading Agent Fleets</text>
+  <circle cx="76" cy="644" r="5" fill="#a78bfa"/><text x="94" y="650" font-size="23" fill="#e2e8f0">Verification-driven dev</text>
+  <circle cx="76" cy="694" r="5" fill="#a78bfa"/><text x="94" y="700" font-size="23" fill="#e2e8f0">Sandbox and fence agents</text>
+  <circle cx="76" cy="744" r="5" fill="#a78bfa"/><text x="94" y="750" font-size="23" fill="#e2e8f0">Resist sycophancy</text>
+  <circle cx="76" cy="794" r="5" fill="#a78bfa"/><text x="94" y="800" font-size="23" fill="#e2e8f0">Swarm topologies</text>
+  <rect x="620" y="520" width="540" height="330" rx="16" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+  <circle cx="664" cy="570" r="22" fill="#fbbf24"/><text x="664" y="578" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">4</text>
+  <text x="702" y="579" font-size="28" font-weight="700" fill="#fbbf24">Timeless Wisdom</text>
+  <circle cx="656" cy="644" r="5" fill="#fbbf24"/><text x="674" y="650" font-size="23" fill="#e2e8f0">Player-coach trap</text>
+  <circle cx="656" cy="694" r="5" fill="#fbbf24"/><text x="674" y="700" font-size="23" fill="#e2e8f0">Constructive conflict</text>
+  <circle cx="656" cy="744" r="5" fill="#fbbf24"/><text x="674" y="750" font-size="23" fill="#e2e8f0">Psychological safety</text>
+  <circle cx="656" cy="794" r="5" fill="#fbbf24"/><text x="674" y="800" font-size="23" fill="#e2e8f0">Sustainable velocity, DORA</text>
+  <circle cx="600" cy="505" r="76" fill="#0f172a" stroke="#f8fafc" stroke-width="3"/>
+  <text x="600" y="497" text-anchor="middle" font-size="26" font-weight="700" fill="#f8fafc">The EM</text>
+  <text x="600" y="526" text-anchor="middle" font-size="17" fill="#94a3b8">scorecard</text>
+</svg>
